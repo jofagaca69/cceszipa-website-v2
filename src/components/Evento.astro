@@ -1,0 +1,83 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { fechaLarga, iso } from '../lib/fechas';
+
+interface Props {
+  e: CollectionEntry<'eventos'>;
+}
+const { e } = Astro.props;
+const { title, start, end, hora, lugar, cursos, description } = e.data;
+const dia = start.toLocaleDateString('es-CO', { timeZone: 'UTC', day: 'numeric' });
+const mes = start.toLocaleDateString('es-CO', { timeZone: 'UTC', month: 'short' }).replace('.', '');
+---
+
+<li class="evento">
+  <time class="evento__fecha" datetime={iso(start)}>
+    <span class="evento__dia">{dia}</span>
+    <span class="evento__mes">{mes}</span>
+  </time>
+  <div class="evento__body">
+    <h4>{title}</h4>
+    <p class="note evento__cuando">
+      <Icon name="calendario" size={18} />
+      {fechaLarga(start)}{end && ` al ${fechaLarga(end)}`}{hora && `, ${hora}`}
+    </p>
+    <p>{description}</p>
+    <p class="note">
+      {cursos && <span>{cursos}. </span>}
+      {lugar}
+    </p>
+  </div>
+</li>
+
+<style>
+  .evento {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 2px dotted var(--miel);
+  }
+  /* Fecha en amarillo sello: datos que hay que encontrar rápido (p. 13) */
+  .evento__fecha {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--r-md);
+    background: var(--amarillo);
+    border: 2px solid var(--tinta);
+    font-family: var(--f-titulo);
+    line-height: 1;
+  }
+  .evento__dia {
+    font-weight: 800;
+    font-size: 1.75rem;
+  }
+  .evento__mes {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .evento__body {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .evento h4 {
+    font-family: var(--f-titulo);
+    font-size: var(--t-subtitulo);
+    font-weight: 600;
+    margin: 0;
+  }
+  .evento__cuando {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 650;
+    color: var(--miel-oscuro);
+  }
+  .evento__body > p:not(.note) {
+    color: var(--cafe);
+  }
+</style>

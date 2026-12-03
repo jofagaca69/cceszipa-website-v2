@@ -1,72 +1,76 @@
 ---
-import MainLayout from '@layouts/MainLayout.astro'
-import ConocenosHero from '@components/pages/conocenos/hero.astro'
-import History from '@components/pages/conocenos/history.astro'
-import MissionVision from '@components/pages/conocenos/mission-vision.astro'
-import ValuesSection from '@components/pages/conocenos/ValuesSection.astro'
-import ManualConvivencia from '@components/pages/conocenos/ManualConvivencia.astro'
-import CTASection from '@components/pages/conocenos/CTASection.astro'
-import { institution } from '@config/institution'
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Propuesta from '../components/Propuesta.astro';
+import Valores from '../components/Valores.astro';
+import CtaVisita from '../components/CtaVisita.astro';
+import { nosotros } from '../data/paginas';
+import sabi from '../assets/sabi/sabi-tomando-nota.webp';
+import fotoCurso from '../assets/fotos/curso-de-primaria-con-su-profesora.webp';
 
-const seo = {
-  title: "Misión y Visión",
-  description:
-    "Conoce la historia, misión, visión y valores del Colegio Campestre Exploradores del Saber en Zipaquirá. Formación integral con amor por la naturaleza.",
-  keywords:
-    "misión visión valores colegio Zipaquirá, historia Colegio Campestre Exploradores del Saber, filosofía educativa campestre, colegio privado valores Zipaquirá, proyecto educativo Zipaquirá, equipo docente colegio campestre, educación integral naturaleza Cundinamarca",
-  canonical: "https://colexploradoresdelsaber.com/conocenos",
-  noindex: false,
-  ogImage: "/og-image-home.png",
-  ogType: "website",
-  jsonLd: {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://colexploradoresdelsaber.com/conocenos#webpage",
-        "url": "https://colexploradoresdelsaber.com/conocenos",
-        "name": "Misión, Visión y Valores | Colegio Campestre Exploradores del Saber Zipaquirá",
-        "description":
-          "Conoce la historia, misión, visión y valores del Colegio Campestre Exploradores del Saber. Un proyecto educativo que une la excelencia académica con el amor por la naturaleza en Zipaquirá, Cundinamarca.",
-        "isPartOf": {
-          "@id": "https://colexploradoresdelsaber.com/#website"
-        },
-        "about": {
-          "@type": "EducationalOrganization",
-          "@id": "https://colexploradoresdelsaber.com/#school",
-          "name": institution.name,
-          "url": "https://colexploradoresdelsaber.com/"
-        },
-        "inLanguage": "es-CO"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://colexploradoresdelsaber.com/conocenos#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Inicio",
-            "item": "https://colexploradoresdelsaber.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Quiénes Somos",
-            "item": "https://colexploradoresdelsaber.com/conocenos"
-          }
-        ]
-      }
-    ]
-  }
-}
+const migas = [{ name: 'Nosotros', href: '/conocenos' }];
 ---
 
-<MainLayout {seo}>
-  <ConocenosHero />
-  <History headingLevel={2} />
-  <MissionVision />
-  <ValuesSection />
-  <ManualConvivencia />
-  <CTASection />
-</MainLayout>
+<Base title={nosotros.seo.title} description={nosotros.seo.description} breadcrumbs={migas}>
+  <PageHeader title={nosotros.title} intro={nosotros.intro} migas={migas} sabi={sabi} />
+
+  <section class="section historia" aria-labelledby="historia-title">
+    <div class="wrap historia__grid">
+      <div>
+        <span class="parada" data-parada aria-hidden="true"></span>
+        <h2 id="historia-title">{nosotros.historiaTitle}</h2>
+        <div class="historia__text">
+          {nosotros.historia.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <figure class="historia__foto">
+        <Picture
+          src={fotoCurso}
+          formats={['webp']} fallbackFormat="webp" quality={72}
+          alt="Un curso de primaria con uniforme rojo y su profesora en el jardín del colegio"
+          widths={[400, 640, 900]}
+          sizes="(min-width: 56rem) 40vw, 92vw"
+          layout="none"
+        />
+        <figcaption class="note">Un curso de primaria con su profesora, en el jardín del colegio.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Propuesta />
+  <Valores />
+  <CtaVisita />
+</Base>
+
+<style>
+  .historia__grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .historia__grid {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+  .historia h2 {
+    margin-bottom: 1.5rem;
+  }
+  .historia__text {
+    display: grid;
+    gap: 1.1rem;
+    color: var(--cafe);
+    max-width: 62ch;
+  }
+  .historia__foto {
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .historia__foto :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-lg);
+  }
+</style>

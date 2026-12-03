@@ -1,0 +1,97 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import EmptyState from '../components/EmptyState.astro';
+import Icon from '../components/Icon.astro';
+import { documentosPagina, documentos } from '../data/paginas';
+import { school } from '../data/content';
+import sabi from '../assets/sabi/sabi-leyendo.webp';
+
+// Solo se listan los documentos cuyo PDF existe en public/
+const publicados = documentos
+  .map((d) => {
+    const file = path.join(process.cwd(), 'public', d.file);
+    return fs.existsSync(file) ? { ...d, kb: Math.round(fs.statSync(file).size / 1024) } : null;
+  })
+  .filter(Boolean) as ((typeof documentos)[number] & { kb: number })[];
+
+const tamano = (kb: number) => (kb > 1024 ? `${(kb / 1024).toFixed(1).replace('.', ',')} MB` : `${kb} KB`);
+const migas = [{ name: 'Documentos', href: '/documentos' }];
+---
+
+<Base title={documentosPagina.seo.title} description={documentosPagina.seo.description} breadcrumbs={migas}>
+  <PageHeader title={documentosPagina.title} intro={documentosPagina.intro} migas={migas} sabi={publicados.length ? sabi : undefined} />
+  <section class="section" aria-labelledby="docs-title">
+    <div class="wrap">
+      <span class="parada" data-parada aria-hidden="true"></span>
+      <h2 id="docs-title" class="sr-only">Documentos para descargar</h2>
+      {
+        publicados.length ? (
+          <ul class="docs-lista">
+            {publicados.map((d) => (
+              <li>
+                <Icon name="documento" size={34} />
+                <div>
+                  <h3>{d.title}</h3>
+                  <p>{d.description}</p>
+                </div>
+                <a class="btn btn--ghost" href={d.file} download>
+                  <Icon name="descarga" />
+                  Descargar PDF
+                  <span class="sr-only">de {d.title}</span>
+                  <span class="docs-peso">({tamano(d.kb)})</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyState text={documentosPagina.vacio} sabi={sabi} cta={{ href: `mailto:${school.email}`, label: 'Escribir a rectoría' }} />
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .docs-lista {
+    list-style: none;
+    display: grid;
+    border-top: 2px dotted var(--miel);
+  }
+  .docs-lista li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem 1.25rem;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 2px dotted var(--miel);
+  }
+  @media (min-width: 48rem) {
+    .docs-lista li {
+      grid-template-columns: auto 1fr auto;
+    }
+  }
+  .docs-lista li > :global(svg) {
+    color: var(--miel-oscuro);
+  }
+  .docs-lista h3 {
+    margin-bottom: 0.2rem;
+  }
+  .docs-lista p {
+    color: var(--cafe);
+  }
+  .docs-lista .btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  @media (min-width: 48rem) {
+    .docs-lista .btn {
+      grid-column: auto;
+    }
+  }
+  .docs-peso {
+    font-weight: 400;
+  }
+</style>

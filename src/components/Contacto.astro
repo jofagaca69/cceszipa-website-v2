@@ -1,0 +1,316 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Mapa from './Mapa.astro';
+import { contacto, school, whatsappUrl } from '../data/content';
+import sabi from '../assets/sabi/sabi-pulgar.webp';
+
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+
+<section class="section contacto on-dark" id="visita" aria-labelledby="visita-title">
+  <div class="wrap contacto__grid">
+    <div class="contacto__copy">
+      <span class="parada" data-parada data-parada-final aria-hidden="true"></span>
+      <h2 id="visita-title">{contacto.title}</h2>
+      <p class="lead">{contacto.intro}</p>
+
+      <ul class="contacto__directo">
+        <li>
+          <Icon name="whatsapp" />
+          <a href={whatsappUrl} target="_blank" rel="noopener">WhatsApp {school.phones[0].display}</a>
+        </li>
+        {
+          school.phones.map((p) => (
+            <li>
+              <Icon name="telefono" />
+              <a href={`tel:${p.e164}`}>{p.display}</a>
+            </li>
+          ))
+        }
+        <li>
+          <Icon name="correo" />
+          <a href={`mailto:${school.email}`}>{school.email}</a>
+        </li>
+      </ul>
+
+      <div class="contacto__mapa">
+        <Mapa />
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form
+        class="form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        data-form
+        data-key={accessKey}
+        novalidate
+      >
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="subject" value="Solicitud de visita desde la web" />
+        <input type="hidden" name="from_name" value="Web Exploradores del Saber" />
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="field">
+          <label for="f-nombre">{contacto.fields.nombre}</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required minlength="2" />
+        </div>
+        <div class="field">
+          <label for="f-telefono">{contacto.fields.telefono}</label>
+          <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+\s()-]{7,}" />
+        </div>
+        <div class="field">
+          <label for="f-curso">{contacto.fields.curso}</label>
+          <select id="f-curso" name="curso" required>
+            <option value="" disabled selected>{contacto.fields.cursoPlaceholder}</option>
+            {contacto.cursos.map((c) => <option value={c}>{c}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-mensaje">{contacto.fields.mensaje}</label>
+          <textarea id="f-mensaje" name="mensaje" rows="3"></textarea>
+        </div>
+        <div class="field field--check">
+          <input id="f-consentimiento" name="consentimiento" type="checkbox" value="Sí" required />
+          <label for="f-consentimiento">{contacto.fields.consentimiento}</label>
+        </div>
+
+        <p class="form__error" role="alert" hidden data-form-error>{contacto.error}</p>
+
+        <div class="form__actions">
+          <button class="btn" type="submit" data-form-submit data-sending={contacto.sending}>{contacto.submit}</button>
+          <a class="btn btn--ghost" href={whatsappUrl} target="_blank" rel="noopener">{contacto.whatsapp}</a>
+        </div>
+      </form>
+
+      <div class="form-ok" hidden data-form-ok tabindex="-1">
+        <div class="form-ok__sabi" data-form-sabi>
+          <Image src={sabi} alt="" width={160} densities={[1, 2]} layout="none" />
+        </div>
+        <h3>{contacto.success.title}</h3>
+        <p>{contacto.success.text}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto__grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  @media (min-width: 60rem) {
+    .contacto__grid {
+      grid-template-columns: 1fr 1.05fr;
+      align-items: start;
+    }
+  }
+  .contacto__copy h2 {
+    color: var(--amarillo);
+    font-size: clamp(2.3rem, 1.6rem + 3vw, 3.75rem);
+    line-height: 1.02;
+    margin-bottom: 1.25rem;
+    max-width: 12ch;
+  }
+  .contacto__directo {
+    list-style: none;
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 2rem;
+  }
+  .contacto__directo li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .contacto__directo :global(svg) {
+    color: var(--miel);
+    flex: none;
+  }
+  .contacto__mapa {
+    margin-top: 2.5rem;
+  }
+  .contacto__directo a {
+    color: var(--pagina);
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .form-card {
+    background: var(--melocoton);
+    color: var(--tinta);
+    border-radius: var(--r-lg);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+  .form {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field label {
+    font-weight: 650;
+    font-size: 1rem;
+  }
+  .field input:not([type='checkbox']),
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--tinta);
+    border-radius: var(--r-sm);
+    background: var(--pagina);
+    font-size: 1.0625rem;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 6rem;
+  }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: 3px solid var(--miel-oscuro);
+    outline-offset: 1px;
+  }
+  .field [aria-invalid='true'] {
+    border-color: #9b2c12;
+    box-shadow: 0 0 0 2px #9b2c12 inset;
+  }
+  .field--check {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.75rem;
+  }
+  .field--check input {
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-top: 0.15rem;
+    accent-color: var(--miel-oscuro);
+  }
+  .field--check label {
+    font-weight: 400;
+    font-size: var(--t-nota);
+    line-height: 1.45;
+    color: var(--cafe);
+  }
+  .form__error {
+    background: var(--pagina);
+    border-left: 4px solid #9b2c12;
+    padding: 0.75rem 1rem;
+    border-radius: var(--r-sm);
+    font-size: var(--t-nota);
+  }
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .form__actions .btn--ghost {
+    border-color: var(--tinta);
+    color: var(--tinta);
+  }
+  .form__actions .btn--ghost:hover {
+    background: var(--tinta);
+    color: var(--pagina);
+  }
+  .form__actions .btn[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  .form-ok {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 0.6rem;
+    padding-block: 1.5rem;
+  }
+  .form-ok[hidden] {
+    display: none;
+  }
+  .form-ok__sabi {
+    width: 10rem;
+  }
+  .form-ok__sabi :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .form-ok h3 {
+    font-size: var(--t-titulo);
+  }
+  .form-ok p {
+    color: var(--cafe);
+    max-width: 32ch;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!;
+  const ok = document.querySelector<HTMLElement>('[data-form-ok]')!;
+  const err = document.querySelector<HTMLElement>('[data-form-error]')!;
+  const submit = form.querySelector<HTMLButtonElement>('[data-form-submit]')!;
+  const label = submit.textContent ?? '';
+
+  const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]'));
+  fields.forEach((f) => f.addEventListener('input', () => f.removeAttribute('aria-invalid')));
+
+  function showSuccess() {
+    form.hidden = true;
+    ok.hidden = false;
+    ok.focus();
+    document.dispatchEvent(new CustomEvent('form:success'));
+  }
+
+  // Sin clave de Web3Forms configurada: la solicitud se envía por WhatsApp.
+  function sendByWhatsApp(data: FormData) {
+    const text = [
+      'Hola, quiero agendar una visita al Colegio Campestre Exploradores del Saber.',
+      `Nombre: ${data.get('nombre')}`,
+      `Celular: ${data.get('telefono')}`,
+      `Curso de interés: ${data.get('curso')}`,
+      data.get('mensaje') ? `Mensaje: ${data.get('mensaje')}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    window.open(`https://wa.me/573102119422?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    showSuccess();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const invalid = fields.filter((f) => !f.checkValidity());
+    fields.forEach((f) => f.toggleAttribute('aria-invalid', !f.checkValidity()));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
+    }
+    const data = new FormData(form);
+    if (data.get('botcheck')) return;
+    if (!form.dataset.key) return sendByWhatsApp(data);
+
+    submit.disabled = true;
+    submit.textContent = submit.dataset.sending ?? label;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error(json.message || res.statusText);
+      showSuccess();
+    } catch {
+      err.hidden = false;
+    } finally {
+      submit.disabled = false;
+      submit.textContent = label;
+    }
+  });
+</script>

@@ -1,0 +1,133 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { footer, school } from '../data/content';
+import { navPrincipal, navFamilias } from '../data/paginas';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer on-dark">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <Logo size={88} fluid="clamp(72px, 20.5vw, 88px)" stackName tone="pagina" />
+      <p class="note">{footer.tagline}</p>
+    </div>
+
+    <nav aria-label="El colegio" class="footer__nav">
+      <div>
+        <h2 class="footer__title">El colegio</h2>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          {navPrincipal.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/cursos/preescolar">Preescolar</a></li>
+          <li><a href="/cursos/primaria">Primaria</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__title">Familias</h2>
+        <ul>
+          {navFamilias.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/inscripciones#visita">Agenda una visita</a></li>
+          <li><a href="/rss.xml">Suscríbete al blog (RSS)</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <address>
+      <h2 class="footer__title">Contacto</h2>
+      <ul>
+        <li><Icon name="ubicacion" size={20} /><a href={school.mapsUrl} target="_blank" rel="noopener">{school.addressFull}</a></li>
+        <li><Icon name="telefono" size={20} /><span>{school.phones.map((p, i) => <>{i > 0 && ' y '}<a href={`tel:${p.e164}`}>{p.display}</a></>)}</span></li>
+        <li><Icon name="correo" size={20} /><a href={`mailto:${school.email}`}>{school.email}</a></li>
+        <li><Icon name="instagram" size={20} /><a href={school.instagram.url} target="_blank" rel="noopener me">{school.instagram.handle}</a></li>
+        {
+          school.facebook.url ? (
+            <li><Icon name="facebook" size={20} /><a href={school.facebook.url} target="_blank" rel="noopener me">Facebook</a></li>
+          ) : (
+            <li><Icon name="facebook" size={20} /><span>{school.facebook.name}</span></li>
+          )
+        }
+      </ul>
+    </address>
+  </div>
+
+  <div class="wrap footer__legal note">
+    <p>{footer.legal}</p>
+    <p>{footer.privacy} <a href="/politica-de-datos">Lee la política completa</a>.</p>
+    <p>© {year} {school.name}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: clamp(3.5rem, 6vw, 5rem) 6rem;
+    border-top: 2px dotted var(--miel);
+  }
+  @media (min-width: 64rem) {
+    .footer {
+      padding-bottom: 2.5rem;
+    }
+  }
+  .footer__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 56rem) {
+    .footer__grid {
+      grid-template-columns: 1fr 1.1fr 1.1fr;
+    }
+  }
+  .footer__grid > * {
+    min-width: 0;
+  }
+  .footer a {
+    overflow-wrap: anywhere;
+  }
+  .footer__brand {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+  .footer__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .footer__title {
+    font-size: 1.25rem;
+    color: var(--melocoton);
+    margin-bottom: 1rem;
+  }
+  .footer ul {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .footer address {
+    font-style: normal;
+  }
+  .footer address li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .footer address :global(svg) {
+    color: var(--miel);
+    flex: none;
+    margin-top: 0.2rem;
+  }
+  .footer a {
+    color: var(--pagina);
+    text-decoration-color: color-mix(in srgb, var(--pagina) 40%, transparent);
+  }
+  .footer a:hover {
+    color: var(--amarillo);
+  }
+  .footer__legal {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--tinta-suave);
+    display: grid;
+    gap: 0.4rem;
+  }
+</style>

@@ -1,164 +1,129 @@
 ---
-import MainLayout from '@layouts/MainLayout.astro'
-import Hero from '@components/pages/index/hero.astro'
-import HeroVideo from '@components/pages/index/HeroVideo.astro'
-import FeaturesSection from '@components/pages/index/FeaturesSection.astro'
-import EducationalStagesSection from '@components/pages/index/EducationalStagesSection.astro'
-import TestimonialsSection from '@components/pages/index/TestimonialsSection.astro'
-import LocationSection from '@components/pages/index/LocationSection.astro'
-import HomeFAQSection, { homeFaqs } from '@components/pages/index/HomeFAQSection.astro'
-import CTASection from '@components/pages/index/CTASection.astro'
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Propuesta from '../components/Propuesta.astro';
+import Niveles from '../components/Niveles.astro';
+import Campus from '../components/Campus.astro';
+import CampusVideo from '../components/CampusVideo.astro';
+import Contacto from '../components/Contacto.astro';
+import PostCard from '../components/PostCard.astro';
+import Icon from '../components/Icon.astro';
+import { getPosts } from '../lib/contenido';
+import { servicios } from '../data/paginas';
+import { school, campusVideo } from '../data/content';
 
-const currentYear = new Date().getFullYear()
+const posts = (await getPosts()).slice(0, 3);
 
-const seo = {
-  title: "",
-  description: `Colegio campestre privado en Zipaquirá con preescolar y primaria. Grupos reducidos, entorno natural y formación en valores. ¡Inscripciones abiertas ${currentYear}! Llámanos: 310 211 9422.`,
-  keywords: "colegio campestre Zipaquirá, colegio privado Zipaquirá, preescolar Zipaquirá, primaria Zipaquirá, Colegio Campestre Exploradores del Saber, colegios Zipaquirá Cundinamarca, matrícula colegio Zipaquirá, educación en naturaleza, colegio campestre Nemocón, grupos reducidos colegio",
-  canonical: "https://colexploradoresdelsaber.com/",
-  noindex: false,
-  ogImage: "/og-image-home.png",
-  jsonLd: {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["EducationalOrganization", "School"],
-        "@id": "https://colexploradoresdelsaber.com/#school",
-        "name": "Colegio Campestre Exploradores del Saber",
-        "alternateName": ["CCESZIPA", "Exploradores del Saber"],
-        "url": "https://colexploradoresdelsaber.com/",
-        "logo": "https://colexploradoresdelsaber.com/logo.png",
-        "image": "https://colexploradoresdelsaber.com/og-image-home.png",
-        "description": "Colegio campestre privado en Zipaquirá, Cundinamarca. Ofrecemos preescolar (Prejardín, Jardín, Transición) y básica primaria (1° a 5°) con grupos reducidos, enfoque en valores y aprendizaje en contacto con la naturaleza.",
-        "telephone": "+57-310-211-9422",
-        "email": "rectoria@colexploradoresdelsaber.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Km. 5 vía Zipaquirá - Nemocón, Vereda La Granja",
-          "addressLocality": "Zipaquirá",
-          "addressRegion": "Cundinamarca",
-          "postalCode": "250251",
-          "addressCountry": "CO"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "5.0354775",
-          "longitude": "-73.9648233"
-        },
-        "hasMap": "https://maps.app.goo.gl/3YkqKFrv2nAttDM67",
-        "openingHours": ["Mo-Fr 06:30-14:30"],
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "06:30",
-          "closes": "14:30"
-        },
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "telephone": "+57-310-211-9422",
-            "contactType": "admissions",
-            "email": "rectoria@colexploradoresdelsaber.com",
-            "availableLanguage": "Spanish",
-            "areaServed": "CO"
-          }
-        ],
-        "sameAs": [
-          "https://www.facebook.com/ColegioCampestreExploradoresDelSaberZipaquira",
-          "https://www.instagram.com/cceszipa"
-        ],
-        "areaServed": [
-          { "@type": "City", "name": "Zipaquirá" },
-          { "@type": "City", "name": "Nemocón" }
-        ],
-        "educationalCredentialAwarded": "Básica Primaria Colombiana",
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Oferta Académica",
-          "url": "https://colexploradoresdelsaber.com/cursos",
-          "itemListElement": [
-            { "@type": "OfferCatalog", "name": "Preescolar (Prejardín, Jardín, Transición)" },
-            { "@type": "OfferCatalog", "name": "Básica Primaria (1° a 5°)" }
-          ]
-        },
-        "amenityFeature": [
-          { "@type": "LocationFeatureSpecification", "name": "Huerta escolar", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Canchas deportivas", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Zonas verdes y senderos naturales", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Grupos reducidos", "value": true }
-        ],
-        "knowsAbout": [
-          "Educación campestre",
-          "Aprendizaje basado en la naturaleza",
-          "Formación en valores",
-          "Educación ambiental",
-          "Pensamiento crítico infantil"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://colexploradoresdelsaber.com/#website",
-        "name": "Colegio Campestre Exploradores del Saber",
-        "url": "https://colexploradoresdelsaber.com/",
-        "inLanguage": "es-CO",
-        "publisher": {
-          "@id": "https://colexploradoresdelsaber.com/#school"
-        }
-      },
-      {
-        "@type": "AggregateRating",
-        "@id": "https://colexploradoresdelsaber.com/#rating",
-        "itemReviewed": { "@id": "https://colexploradoresdelsaber.com/#school" },
-        "ratingValue": "5",
-        "ratingCount": "3",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      {
-        "@type": "Review",
-        "itemReviewed": { "@id": "https://colexploradoresdelsaber.com/#school" },
-        "author": { "@type": "Person", "name": "Laura Rodríguez" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Desde que mi hijo entró al colegio, su confianza y amor por aprender cambiaron por completo. Los profesores lo conocen por su nombre y saben exactamente cómo motivarlo."
-      },
-      {
-        "@type": "Review",
-        "itemReviewed": { "@id": "https://colexploradoresdelsaber.com/#school" },
-        "author": { "@type": "Person", "name": "Carlos y Jimena Gómez" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Lo que más nos convenció fue el entorno campestre y los grupos pequeños. Sentimos que nuestros hijos son acompañados de verdad, no solo instruidos."
-      },
-      {
-        "@type": "Review",
-        "itemReviewed": { "@id": "https://colexploradoresdelsaber.com/#school" },
-        "author": { "@type": "Person", "name": "Marcela Vásquez" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "El compromiso del colegio con las familias es real. Siempre hay comunicación abierta, y eso para nosotros como padres es lo más importante."
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://colexploradoresdelsaber.com/#faq",
-        "mainEntity": homeFaqs.map((faq) => ({
-          "@type": "Question",
-          "name": faq.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.answer,
-          },
-        })),
-      }
-    ]
-  }
-}
+const VIDEO = 'https://res.cloudinary.com/usbbog-avila/video/upload';
+const schema = [
+  {
+    '@type': 'VideoObject',
+    name: 'Vista aérea del Colegio Campestre Exploradores del Saber',
+    description: campusVideo.text,
+    thumbnailUrl: `${VIDEO}/so_4,w_1024,c_limit,q_50/v1726529812/0906_fw7lb8.webp`,
+    contentUrl: `${VIDEO}/w_1280,q_auto:eco,ac_none,vc_h264/v1726529812/0906_fw7lb8.mp4`,
+    // Fecha de carga del video en Cloudinary (versión v1726529812)
+    uploadDate: '2024-09-16',
+    duration: 'PT28S',
+    publisher: { '@id': `${school.url}/#colegio` },
+  },
+];
 ---
 
-<MainLayout {seo}>
-  <Hero/>
-  <HeroVideo/>
-  <FeaturesSection/>
-  <EducationalStagesSection/>
-  <TestimonialsSection/>
-  <LocationSection/>
-  <HomeFAQSection />
-  <CTASection/>
-</MainLayout>
+<Base schema={schema}>
+  <Hero />
+  <Propuesta />
+  <CampusVideo />
+  <Niveles conSabi={false} conActividades={false} />
+
+  <section class="section servicios-home on-peach" aria-labelledby="servicios-home-title">
+    <div class="wrap">
+      <span class="parada" data-parada aria-hidden="true"></span>
+      <div class="servicios-home__head">
+        <h2 id="servicios-home-title">Después de clase y en el camino</h2>
+        <p class="prose">Natación, defensa personal, gimnasia, fútbol y artes. También tenemos ruta escolar y almuerzo en el colegio.</p>
+      </div>
+      <ul class="servicios-home__list">
+        {
+          servicios.actividades.slice(0, 5).map((a) => (
+            <li>
+              <Icon name={a.icon} size={28} />
+              {a.name}
+            </li>
+          ))
+        }
+        <li><Icon name="bus" size={28} />Ruta escolar</li>
+        <li><Icon name="plato" size={28} />Almuerzo</li>
+      </ul>
+      <a class="btn btn--dark" href="/servicios">Ver todos los servicios</a>
+    </div>
+  </section>
+
+  <Campus />
+
+  {
+    posts.length > 0 && (
+      <section class="section blog-home" aria-labelledby="blog-home-title">
+        <div class="wrap">
+          <span class="parada" data-parada aria-hidden="true" />
+          <div class="blog-home__head">
+            <h2 id="blog-home-title">Lo último en el blog</h2>
+            <a href="/blog">Ver todas las entradas</a>
+          </div>
+          <div class="blog-home__grid">
+            {posts.map((p) => (
+              <PostCard post={p} headingLevel="h3" />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <Contacto />
+</Base>
+
+<style>
+  .servicios-home__head {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+  .servicios-home__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: clamp(2rem, 4vw, 2.75rem) 0;
+  }
+  .servicios-home__list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.2rem 0.7rem 0.9rem;
+    border-radius: 999px;
+    background: var(--pagina);
+    border: 2px solid var(--tinta);
+    font-weight: 650;
+  }
+  .servicios-home__list :global(svg) {
+    color: var(--panoleta);
+  }
+  .blog-home__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .blog-home__grid {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .blog-home__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

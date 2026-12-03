@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import AlbumCard from '../../components/AlbumCard.astro';
+import CtaVisita from '../../components/CtaVisita.astro';
+import { galeriaPagina } from '../../data/paginas';
+import { school } from '../../data/content';
+import { getAlbums } from '../../lib/contenido';
+import sabi from '../../assets/sabi/sabi-celebrando.webp';
+
+const albums = await getAlbums();
+const migas = [{ name: 'Galería', href: '/galeria' }];
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    name: 'Galería del Colegio Campestre Exploradores del Saber',
+    hasPart: albums.map((a) => ({ '@type': 'ImageGallery', name: a.data.title, url: `${school.url}/galeria/${a.id}` })),
+  },
+];
+---
+
+<Base title={galeriaPagina.seo.title} description={galeriaPagina.seo.description} breadcrumbs={migas} schema={schema}>
+  <PageHeader title={galeriaPagina.title} intro={galeriaPagina.intro} migas={migas} sabi={sabi} bocadillo="Mira lo que hicimos" />
+  <section class="section" aria-labelledby="albumes-title">
+    <div class="wrap">
+      <span class="parada" data-parada aria-hidden="true"></span>
+      <h2 id="albumes-title" class="sr-only">Álbumes</h2>
+      <div class="albumes">
+        {albums.map((a) => <AlbumCard album={a} />)}
+      </div>
+    </div>
+  </section>
+  <CtaVisita />
+</Base>
+
+<style>
+  .albumes {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+  @media (min-width: 40rem) {
+    .albumes {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .albumes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

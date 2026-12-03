@@ -1,0 +1,326 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import AlbumCard from '../../components/AlbumCard.astro';
+import Icon from '../../components/Icon.astro';
+import { school } from '../../data/content';
+import { getAlbums } from '../../lib/contenido';
+import { mesAnio, iso } from '../../lib/fechas';
+
+export async function getStaticPaths() {
+  const albums = await getAlbums();
+  return albums.map((album) => ({
+    params: { album: album.id },
+    props: { album, otros: albums.filter((a) => a.id !== album.id).slice(0, 3) },
+  }));
+}
+
+const { album, otros } = Astro.props;
+const { title, description, date, fotos, cover } = album.data;
+const { Content } = await render(album);
+
+// Versión grande de cada foto para el visor (lightbox): el WebP original, que ya pesa menos de 100 KB
+// (pnpm webp). Volver a codificarlo solo le quitaría calidad.
+const grandes = fotos.map((f) => ({ src: f.src.src }));
+const og = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'webp', quality: 70 });
+
+const migas = [
+  { name: 'Galería', href: '/galeria' },
+  { name: title, href: `/galeria/${album.id}` },
+];
+const schema = [
+  {
+    '@type': 'ImageGallery',
+    name: title,
+    description,
+    datePublished: iso(date),
+    author: { '@id': `${school.url}/#colegio` },
+    image: grandes.map((g, i) => ({
+      '@type': 'ImageObject',
+      contentUrl: new URL(g.src, school.url).href,
+      caption: fotos[i].alt,
+    })),
+  },
+];
+---
+
+<Base title={`${title} | Galería del colegio`} description={description} breadcrumbs={migas} schema={schema} image={og.src} imageAlt={album.data.coverAlt}>
+  <PageHeader title={title} migas={migas}>
+    <p class="note album-meta">{mesAnio(date)}, {fotos.length} fotos</p>
+    <div class="album-intro"><Content /></div>
+  </PageHeader>
+
+  <section class="section fotos" aria-label={`Fotos de ${title}`}>
+    <div class="wrap">
+      <span class="parada" data-parada aria-hidden="true"></span>
+      <ul class="fotos__grid" data-galeria>
+        {
+          fotos.map((f, i) => (
+            <li>
+              <a href={grandes[i].src} data-index={i} data-full={grandes[i].src} data-alt={f.alt} class="fotos__item">
+                <Picture
+                  src={f.src}
+                  formats={['webp']} fallbackFormat="webp" quality={72}
+                  alt={f.alt}
+                  widths={[320, 480, 720]}
+                  sizes="(min-width: 64rem) 24vw, (min-width: 40rem) 32vw, 48vw"
+                  layout="none"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="note fotos__aviso">Solo publicamos fotos de estudiantes cuyas familias firmaron la autorización de uso de imagen.</p>
+    </div>
+  </section>
+
+  {
+    otros.length > 0 && (
+      <section class="section otros on-peach" aria-labelledby="otros-title">
+        <div class="wrap">
+          <span class="parada" data-parada aria-hidden="true" />
+          <h2 id="otros-title">Otros álbumes</h2>
+          <div class="otros__grid">
+            {otros.map((a) => (
+              <AlbumCard album={a} headingLevel="h3" />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <dialog class="visor" data-visor aria-label="Visor de fotos">
+    <figure class="visor__fig">
+      <img data-visor-img alt="" />
+      <figcaption>
+        <span data-visor-alt></span>
+        <span class="visor__count" data-visor-count></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="visor__btn visor__prev" data-visor-prev>
+      <Icon name="chevron" size={28} />
+      <span class="sr-only">Foto anterior</span>
+    </button>
+    <button type="button" class="visor__btn visor__next" data-visor-next>
+      <Icon name="chevron" size={28} />
+      <span class="sr-only">Foto siguiente</span>
+    </button>
+    <button type="button" class="visor__btn visor__close" data-visor-close>
+      <Icon name="cerrar" size={26} />
+      <span class="sr-only">Cerrar visor</span>
+    </button>
+  </dialog>
+</Base>
+
+<style>
+  .album-meta {
+    font-weight: 650;
+  }
+  .album-intro {
+    max-width: 60ch;
+    color: var(--cafe);
+  }
+  .album-intro :global(p) {
+    font-size: var(--t-subtitulo);
+    line-height: 1.32;
+  }
+  .fotos__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+  }
+  @media (min-width: 40rem) {
+    .fotos__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .fotos__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .fotos__item {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: var(--r-sm);
+    overflow: hidden;
+    background: var(--melocoton);
+  }
+  .fotos__item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .fotos__item:hover :global(img) {
+    scale: 1.05;
+  }
+  .fotos__aviso {
+    margin-top: 1.5rem;
+  }
+  .otros h2 {
+    margin-bottom: 2rem;
+  }
+  .otros__grid {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .otros__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .visor {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(42, 33, 24, 0.96);
+    color: var(--pagina);
+    overscroll-behavior: contain;
+  }
+  .visor[open] {
+    display: grid;
+    place-items: center;
+  }
+  .visor::backdrop {
+    background: rgba(42, 33, 24, 0.6);
+  }
+  .visor__fig {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    padding: 4.5rem 1rem 1.5rem;
+    max-width: 100%;
+  }
+  .visor__fig img {
+    max-width: min(92vw, 1400px);
+    max-height: calc(100dvh - 10rem);
+    width: auto;
+    height: auto;
+    border-radius: var(--r-sm);
+    touch-action: pan-y;
+  }
+  .visor figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    text-align: center;
+    max-width: 60ch;
+    font-size: 1rem;
+  }
+  .visor__count {
+    color: var(--melocoton);
+    font-variant-numeric: tabular-nums;
+  }
+  .visor__btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    border: 2px solid var(--pagina);
+    background: var(--tinta);
+    color: var(--pagina);
+    cursor: pointer;
+  }
+  .visor__btn:hover {
+    background: var(--pagina);
+    color: var(--tinta);
+  }
+  .visor__close {
+    top: 1rem;
+    right: 1rem;
+  }
+  .visor__prev,
+  .visor__next {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .visor__prev {
+    left: 1rem;
+  }
+  .visor__prev :global(svg) {
+    rotate: 90deg;
+  }
+  .visor__next {
+    right: 1rem;
+  }
+  .visor__next :global(svg) {
+    rotate: -90deg;
+  }
+  @media (max-width: 40rem) {
+    .visor__prev,
+    .visor__next {
+      top: auto;
+      bottom: 1rem;
+      translate: none;
+    }
+  }
+</style>
+
+<script>
+  const visor = document.querySelector<HTMLDialogElement>('[data-visor]')!;
+  const img = visor.querySelector<HTMLImageElement>('[data-visor-img]')!;
+  const alt = visor.querySelector<HTMLElement>('[data-visor-alt]')!;
+  const count = visor.querySelector<HTMLElement>('[data-visor-count]')!;
+  const items = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-galeria] a'));
+  let actual = 0;
+  let origen: HTMLElement | null = null;
+
+  function mostrar(i: number) {
+    actual = (i + items.length) % items.length;
+    const a = items[actual];
+    img.src = a.dataset.full!;
+    img.alt = a.dataset.alt!;
+    alt.textContent = a.dataset.alt!;
+    count.textContent = `${actual + 1} de ${items.length}`;
+    // precarga la siguiente
+    const sig = new Image();
+    sig.src = items[(actual + 1) % items.length].dataset.full!;
+  }
+
+  items.forEach((a, i) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      origen = a;
+      mostrar(i);
+      visor.showModal();
+    }),
+  );
+  visor.querySelector('[data-visor-prev]')!.addEventListener('click', () => mostrar(actual - 1));
+  visor.querySelector('[data-visor-next]')!.addEventListener('click', () => mostrar(actual + 1));
+  visor.querySelector('[data-visor-close]')!.addEventListener('click', () => visor.close());
+  visor.addEventListener('close', () => origen?.focus());
+  visor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') mostrar(actual - 1);
+    if (e.key === 'ArrowRight') mostrar(actual + 1);
+  });
+  // clic fuera de la foto cierra
+  visor.addEventListener('click', (e) => {
+    if (e.target === visor) visor.close();
+  });
+  // deslizar en móvil
+  let x0 = 0;
+  img.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+  img.addEventListener(
+    'touchend',
+    (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
+</script>

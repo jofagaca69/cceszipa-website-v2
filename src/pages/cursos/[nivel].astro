@@ -1,0 +1,188 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CtaVisita from '../../components/CtaVisita.astro';
+import Icon from '../../components/Icon.astro';
+import { preescolar, primaria } from '../../data/paginas';
+import { school } from '../../data/content';
+import sabiPre from '../../assets/sabi/sabi-sembrando.webp';
+import sabiPri from '../../assets/sabi/sabi-leyendo.webp';
+import fotoPre from '../../assets/fotos/rodadero-y-corredor-salones.webp';
+import fotoPri from '../../assets/fotos/curso-de-primaria-con-su-profesora.webp';
+
+export function getStaticPaths() {
+  return [
+    { params: { nivel: 'preescolar' }, props: { nivel: preescolar, otro: primaria, sabi: sabiPre, foto: fotoPre, fotoAlt: 'Parque infantil con rodadero junto a los salones del colegio', bocadillo: 'Aprendo jugando' } },
+    { params: { nivel: 'primaria' }, props: { nivel: primaria, otro: preescolar, sabi: sabiPri, foto: fotoPri, fotoAlt: 'Un curso de primaria con uniforme rojo y su profesora en el jardín', bocadillo: 'Me encanta leer' } },
+  ];
+}
+
+const { nivel, otro, sabi, foto, fotoAlt, bocadillo } = Astro.props;
+const migas = [
+  { name: 'Cursos', href: '/cursos' },
+  { name: nivel.name, href: `/cursos/${nivel.slug}` },
+];
+const schema = nivel.grados.map((g) => ({
+  '@type': 'Course',
+  name: `${g.name} (${g.age})`,
+  description: g.text,
+  educationalLevel: nivel.name,
+  inLanguage: 'es',
+  provider: { '@id': `${school.url}/#colegio` },
+  hasCourseInstance: {
+    '@type': 'CourseInstance',
+    courseMode: 'onsite',
+    courseWorkload: 'Jornada completa',
+    location: { '@id': `${school.url}/#colegio` },
+  },
+}));
+---
+
+<Base title={nivel.seo.title} description={nivel.seo.description} breadcrumbs={migas} schema={schema}>
+  <PageHeader title={nivel.title} intro={nivel.intro} migas={migas} sabi={sabi} bocadillo={bocadillo}>
+    <p class="edad">{nivel.ages}</p>
+  </PageHeader>
+
+  <section class="section grados" aria-labelledby="grados-title">
+    <div class="wrap">
+      <span class="parada" data-parada aria-hidden="true"></span>
+      <h2 id="grados-title">Qué hacen en cada grado</h2>
+      <div class="grados__layout">
+        <ol class="grados__lista">
+          {
+            nivel.grados.map((g) => (
+              <li class="grado" id={g.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}>
+                <div class="grado__head">
+                  <h3>{g.name}</h3>
+                  <span class="grado__edad">{g.age}</span>
+                </div>
+                <p>{g.text}</p>
+                <ul class="grado__enfoque" aria-label={`Enfoque de ${g.name.toLowerCase()}`}>
+                  {g.enfoque.map((e) => (
+                    <li>
+                      <Icon name="check" size={18} />
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
+        <figure class="grados__foto">
+          <Picture src={foto} formats={['webp']} fallbackFormat="webp" quality={72} alt={fotoAlt} widths={[400, 640, 900]} sizes="(min-width: 64rem) 34vw, 92vw" layout="none" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section otro-nivel on-peach" aria-labelledby="otro-title">
+    <div class="wrap otro-nivel__inner">
+      <div>
+        <span class="parada" data-parada aria-hidden="true"></span>
+        <h2 id="otro-title">{otro.name}, {otro.ages}</h2>
+        <p class="prose">{otro.intro}</p>
+      </div>
+      <a class="btn btn--dark" href={`/cursos/${otro.slug}`}>Conoce {otro.name.toLowerCase()}</a>
+    </div>
+  </section>
+
+  <CtaVisita />
+</Base>
+
+<style>
+  .edad {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: var(--amarillo);
+    font-weight: 650;
+  }
+  .grados h2 {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .grados__layout {
+    display: grid;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .grados__layout {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .grados__foto {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+  }
+  .grados__lista {
+    list-style: none;
+    display: grid;
+    gap: 0;
+    border-top: 2px dotted var(--miel);
+  }
+  .grado {
+    padding: 1.75rem 0;
+    border-bottom: 2px dotted var(--miel);
+    display: grid;
+    gap: 0.6rem;
+  }
+  .grado__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+  }
+  .grado h3 {
+    font-size: var(--t-titulo);
+    line-height: 1.1;
+  }
+  .grado__edad {
+    font-weight: 650;
+    color: var(--miel-oscuro);
+  }
+  .grado > p {
+    color: var(--cafe);
+    max-width: 58ch;
+  }
+  .grado__enfoque {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+  }
+  .grado__enfoque li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem 0.35rem 0.6rem;
+    border-radius: 999px;
+    background: var(--melocoton);
+    font-size: 1rem;
+  }
+  .grado__enfoque :global(svg) {
+    color: var(--panoleta);
+  }
+  .grados__foto {
+    margin: 0;
+  }
+  .grados__foto :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-lg);
+  }
+  .otro-nivel__inner {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+  }
+  @media (min-width: 56rem) {
+    .otro-nivel__inner {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .otro-nivel h2 {
+    margin-bottom: 0.75rem;
+  }
+</style>
