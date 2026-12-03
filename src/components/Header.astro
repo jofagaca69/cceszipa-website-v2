@@ -4,12 +4,17 @@ import Icon from './Icon.astro';
 import { whatsappUrl } from '../data/content';
 import { navPrincipal, navFamilias } from '../data/paginas';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+// Las rutas se comparan sin la barra final (los enlaces la llevan, la URL a veces no).
+const norm = (p: string) => p.replace(/\/$/, '') || '/';
+const path = norm(Astro.url.pathname);
+const isActive = (href: string) => {
+  const h = norm(href);
+  return h === '/' ? path === '/' : path === h || path.startsWith(h + '/');
+};
 // En inicio el header es transparente sobre el hero hasta que el usuario baja.
 const isHome = path === '/';
 // Inscripciones va como botón destacado, así que no se repite en la lista del menú.
-const CTA = '/inscripciones';
+const CTA = '/inscripciones/';
 const navLista = navPrincipal.filter((item) => item.href !== CTA);
 ---
 
@@ -34,7 +39,7 @@ const navLista = navPrincipal.filter((item) => item.href !== CTA);
                 <ul class="sub" id="sub-cursos" hidden>
                   {item.children.map((c) => (
                     <li>
-                      <a href={c.href} aria-current={path === c.href ? 'page' : undefined}>{c.label}</a>
+                      <a href={c.href} aria-current={path === norm(c.href) ? 'page' : undefined}>{c.label}</a>
                     </li>
                   ))}
                 </ul>
@@ -76,7 +81,7 @@ const navLista = navPrincipal.filter((item) => item.href !== CTA);
                 <ul class="menu-movil__sub">
                   {item.children.slice(1).map((c) => (
                     <li>
-                      <a href={c.href} aria-current={path === c.href ? 'page' : undefined}>{c.label}</a>
+                      <a href={c.href} aria-current={path === norm(c.href) ? 'page' : undefined}>{c.label}</a>
                     </li>
                   ))}
                 </ul>

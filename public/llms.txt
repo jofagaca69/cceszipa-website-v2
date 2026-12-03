@@ -16,12 +16,12 @@
 ## Páginas
 
 - [Inicio](https://colexploradoresdelsaber.com/): resumen del colegio, cursos, servicios y formulario de visita.
-- [Nosotros](https://colexploradoresdelsaber.com/conocenos): historia, misión, visión, valores y aprobación oficial.
-- [Cursos](https://colexploradoresdelsaber.com/cursos): los ocho cursos y sus edades.
-- [Preescolar](https://colexploradoresdelsaber.com/cursos/preescolar): prejardín, jardín y transición, qué hacen en cada grado.
-- [Primaria](https://colexploradoresdelsaber.com/cursos/primaria): primero a quinto, qué hacen en cada grado.
-- [Servicios](https://colexploradoresdelsaber.com/servicios): natación, defensa personal, gimnasia, fútbol, artes, huerta, ruta escolar y almuerzo.
-- [Inscripciones](https://colexploradoresdelsaber.com/inscripciones): pasos, documentos, preguntas frecuentes y formulario.
-- [Galería](https://colexploradoresdelsaber.com/galeria): álbumes de fotos del campus y los eventos.
-- [Blog](https://colexploradoresdelsaber.com/blog): noticias y eventos. Feed: https://colexploradoresdelsaber.com/rss.xml
-- [Calendario](https://colexploradoresdelsaber.com/calendario) y [Documentos](https://colexploradoresdelsaber.com/documentos).
+- [Nosotros](https://colexploradoresdelsaber.com/conocenos/): historia, misión, visión, valores y aprobación oficial.
+- [Cursos](https://colexploradoresdelsaber.com/cursos/): los ocho cursos y sus edades.
+- [Preescolar](https://colexploradoresdelsaber.com/cursos/preescolar/): prejardín, jardín y transición, qué hacen en cada grado.
+- [Primaria](https://colexploradoresdelsaber.com/cursos/primaria/): primero a quinto, qué hacen en cada grado.
+- [Servicios](https://colexploradoresdelsaber.com/servicios/): natación, defensa personal, gimnasia, fútbol, artes, huerta, ruta escolar y almuerzo.
+- [Inscripciones](https://colexploradoresdelsaber.com/inscripciones/): pasos, documentos, preguntas frecuentes y formulario.
+- [Galería](https://colexploradoresdelsaber.com/galeria/): álbumes de fotos del campus y los eventos.
+- [Blog](https://colexploradoresdelsaber.com/blog/): noticias y eventos. Feed: https://colexploradoresdelsaber.com/rss.xml
+- [Calendario](https://colexploradoresdelsaber.com/calendario/) y [Documentos](https://colexploradoresdelsaber.com/documentos/).

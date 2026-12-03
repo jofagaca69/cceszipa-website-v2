@@ -18,7 +18,7 @@ const publicados = documentos
   .filter(Boolean) as ((typeof documentos)[number] & { kb: number })[];
 
 const tamano = (kb: number) => (kb > 1024 ? `${(kb / 1024).toFixed(1).replace('.', ',')} MB` : `${kb} KB`);
-const migas = [{ name: 'Documentos', href: '/documentos' }];
+const migas = [{ name: 'Documentos', href: '/documentos/' }];
 ---
 
 <Base title={documentosPagina.seo.title} description={documentosPagina.seo.description} breadcrumbs={migas}>

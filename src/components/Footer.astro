@@ -3,7 +3,9 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { footer, school } from '../data/content';
 import { navPrincipal, navFamilias } from '../data/paginas';
+import { getPosts } from '../lib/contenido';
 const year = new Date().getFullYear();
+const hayPosts = (await getPosts()).length > 0;
 ---
 
 <footer class="footer on-dark">
@@ -19,16 +21,16 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href="/">Inicio</a></li>
           {navPrincipal.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-          <li><a href="/cursos/preescolar">Preescolar</a></li>
-          <li><a href="/cursos/primaria">Primaria</a></li>
+          <li><a href="/cursos/preescolar/">Preescolar</a></li>
+          <li><a href="/cursos/primaria/">Primaria</a></li>
         </ul>
       </div>
       <div>
         <h2 class="footer__title">Familias</h2>
         <ul>
           {navFamilias.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-          <li><a href="/inscripciones#visita">Agenda una visita</a></li>
-          <li><a href="/rss.xml">Suscríbete al blog (RSS)</a></li>
+          <li><a href="/inscripciones/#visita">Agenda una visita</a></li>
+          {hayPosts && <li><a href="/rss.xml">Suscríbete al blog (RSS)</a></li>}
         </ul>
       </div>
     </nav>
@@ -53,7 +55,7 @@ const year = new Date().getFullYear();
 
   <div class="wrap footer__legal note">
     <p>{footer.legal}</p>
-    <p>{footer.privacy} <a href="/politica-de-datos">Lee la política completa</a>.</p>
+    <p>{footer.privacy} <a href="/politica-de-datos/">Lee la política completa</a>.</p>
     <p>© {year} {school.name}</p>
   </div>
 </footer>

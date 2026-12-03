@@ -9,19 +9,26 @@ import { getPosts } from '../../lib/contenido';
 import sabi from '../../assets/sabi/sabi-tomando-nota.webp';
 
 const posts = await getPosts();
-const migas = [{ name: 'Blog', href: '/blog' }];
+const migas = [{ name: 'Blog', href: '/blog/' }];
 const schema = [
   {
     '@type': 'Blog',
     name: 'Blog del Colegio Campestre Exploradores del Saber',
-    url: `${school.url}/blog`,
+    url: `${school.url}/blog/`,
     publisher: { '@id': `${school.url}/#colegio` },
-    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${school.url}/blog/${p.id}` })),
+    ...(posts.length && {
+      blogPost: posts.map((p) => ({
+        '@type': 'BlogPosting',
+        '@id': `${school.url}/blog/${p.id}/#post`,
+        headline: p.data.title,
+        url: `${school.url}/blog/${p.id}/`,
+      })),
+    }),
   },
 ];
 ---
 
-<Base title={blogPagina.seo.title} description={blogPagina.seo.description} breadcrumbs={migas} schema={schema}>
+<Base title={blogPagina.seo.title} description={blogPagina.seo.description} breadcrumbs={migas} schema={schema} noindex={!posts.length}>
   <PageHeader title={blogPagina.title} intro={blogPagina.intro} migas={migas} />
   <section class="section" aria-labelledby="entradas-title">
     <div class="wrap">

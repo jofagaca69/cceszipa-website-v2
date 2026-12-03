@@ -89,8 +89,18 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
         <div class="form-ok__sabi" data-form-sabi>
           <Image src={sabi} alt="" width={160} densities={[1, 2]} layout="none" />
         </div>
-        <h3>{contacto.success.title}</h3>
-        <p>{contacto.success.text}</p>
+        <div data-ok-web>
+          <h3>{contacto.success.title}</h3>
+          <p>{contacto.success.text}</p>
+        </div>
+        <div data-ok-wa hidden>
+          <h3>{contacto.successWhatsapp.title}</h3>
+          <p>{contacto.successWhatsapp.text}</p>
+          <a class="btn" href={whatsappUrl} target="_blank" rel="noopener" data-ok-wa-link>
+            <Icon name="whatsapp" />
+            {contacto.successWhatsapp.cta}
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -234,6 +244,15 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   .form-ok[hidden] {
     display: none;
   }
+  .form-ok [data-ok-web],
+  .form-ok [data-ok-wa] {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+  }
+  .form-ok [hidden] {
+    display: none;
+  }
   .form-ok__sabi {
     width: 10rem;
   }
@@ -260,7 +279,13 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]'));
   fields.forEach((f) => f.addEventListener('input', () => f.removeAttribute('aria-invalid')));
 
-  function showSuccess() {
+  function showSuccess(waUrl?: string) {
+    // Por WhatsApp la solicitud todavía no ha llegado: se muestra "Falta un paso" con el enlace,
+    // por si el navegador bloqueó la pestaña nueva.
+    ok.querySelector<HTMLElement>('[data-ok-web]')!.hidden = !!waUrl;
+    const wa = ok.querySelector<HTMLElement>('[data-ok-wa]')!;
+    wa.hidden = !waUrl;
+    if (waUrl) wa.querySelector<HTMLAnchorElement>('[data-ok-wa-link]')!.href = waUrl;
     form.hidden = true;
     ok.hidden = false;
     ok.focus();
@@ -278,8 +303,9 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
     ]
       .filter(Boolean)
       .join('\n');
-    window.open(`https://wa.me/573102119422?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    showSuccess();
+    const url = `https://wa.me/573102119422?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener');
+    showSuccess(url);
   }
 
   form.addEventListener('submit', async (e) => {

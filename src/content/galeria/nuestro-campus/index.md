@@ -36,4 +36,4 @@ fotos:
     alt: "Hortensias lilas del jardín escolar"
 ---
 
-Así es el colegio por dentro. Si quieres conocerlo en persona, [agenda una visita](/inscripciones#visita).
+Así es el colegio por dentro. Si quieres conocerlo en persona, [agenda una visita](/inscripciones/#visita).

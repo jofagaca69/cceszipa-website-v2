@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
 import { school, seo } from '../data/content';
+import { getPosts } from '../lib/contenido';
 import type { Miga } from '../data/paginas';
 
 interface Props {
@@ -35,6 +36,8 @@ const {
   chrome = true,
 } = Astro.props;
 
+// El feed RSS solo se anuncia cuando el blog tiene entradas publicadas.
+const hayPosts = (await getPosts()).length > 0;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 const sameAs = [school.instagram.url, school.facebook.url].filter(Boolean);
@@ -76,6 +79,7 @@ const graph = {
         { '@type': 'AdministrativeArea', name: 'Sabana Centro, Cundinamarca' },
       ],
       sameAs,
+      identifier: { '@type': 'PropertyValue', propertyID: 'Código DANE', value: school.dane },
       slogan: 'Vive la aventura de aprender',
       knowsLanguage: 'es',
       hasCredential: {
@@ -138,7 +142,7 @@ const graph = {
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title="Blog del Colegio Exploradores del Saber" href="/rss.xml" />
+    {hayPosts && <link rel="alternate" type="application/rss+xml" title="Blog del Colegio Exploradores del Saber" href="/rss.xml" />}
     <meta name="theme-color" content="#FDF9D2" />
 
     <meta name="geo.region" content="CO-CUN" />

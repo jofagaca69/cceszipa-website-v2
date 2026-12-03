@@ -16,4 +16,4 @@ Al cerrar el año escolar 2025, cada curso se tomó su foto de grupo en el jard�
 
 [Cuenta cuándo fue la ceremonia, qué cursos se graduaron (por ejemplo transición y quinto) y un dato o frase de rectoría.]
 
-Las fotos de grupo están en el álbum [Grados 2025: fotos de curso](/galeria/grados-2025-fotos-de-curso).
+Las fotos de grupo están en el álbum [Grados 2025: fotos de curso](/galeria/grados-2025-fotos-de-curso/).

@@ -22,12 +22,13 @@ const { Content } = await render(post);
 const og = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'webp', quality: 70 });
 
 const migas = [
-  { name: 'Blog', href: '/blog' },
-  { name: title, href: `/blog/${post.id}` },
+  { name: 'Blog', href: '/blog/' },
+  { name: title, href: `/blog/${post.id}/` },
 ];
 const schema = [
   {
     '@type': 'BlogPosting',
+    '@id': `${school.url}/blog/${post.id}/#post`,
     headline: title,
     description,
     datePublished: iso(date),
@@ -37,7 +38,7 @@ const schema = [
     keywords: tags.join(', ') || undefined,
     author: { '@id': `${school.url}/#colegio` },
     publisher: { '@id': `${school.url}/#colegio` },
-    mainEntityOfPage: `${school.url}/blog/${post.id}`,
+    mainEntityOfPage: `${school.url}/blog/${post.id}/`,
   },
 ];
 ---
@@ -46,7 +47,7 @@ const schema = [
   <article class="post">
     <header class="post__head wrap">
       <nav aria-label="Migas de pan" class="post__migas note">
-        <a href="/">Inicio</a> / <a href="/blog">Blog</a>
+        <a href="/">Inicio</a> / <a href="/blog/">Blog</a>
       </nav>
       <p class="note post__fecha">
         <time datetime={iso(date)} data-sendero-start>{fecha(date)}</time>
