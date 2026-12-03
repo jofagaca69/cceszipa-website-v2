@@ -1,0 +1,100 @@
+---
+import Icon from './Icon.astro';
+import { faq } from '../data/content';
+---
+
+<section class="section faq" id="preguntas" aria-labelledby="preguntas-title">
+  <div class="wrap faq__grid">
+    <div class="faq__head">
+      <span class="parada" data-parada aria-hidden="true"></span>
+      <h2 id="preguntas-title">{faq.title}</h2>
+    </div>
+    <div class="faq__list">
+      {
+        faq.items.map((item, i) => (
+          <details name="faq" open={i === 0}>
+            <summary>
+              <h3>{item.q}</h3>
+              <Icon name="mas" size={22} class="faq__icon" />
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__grid {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 56rem) {
+    .faq__grid {
+      grid-template-columns: 0.8fr 1.4fr;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+    .faq__head {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      align-self: start;
+    }
+  }
+  .faq__list {
+    border-top: 2px dotted var(--miel);
+  }
+  details {
+    border-bottom: 2px dotted var(--miel);
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.35rem 0;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary h3 {
+    font-family: var(--f-texto);
+    font-weight: 650;
+    font-size: var(--t-cuerpo);
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  summary:hover h3 {
+    color: var(--miel-oscuro);
+  }
+  :global(.faq__icon) {
+    flex: none;
+    color: var(--miel-oscuro);
+    transition: rotate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  details[open] :global(.faq__icon) {
+    rotate: 45deg;
+  }
+  details p {
+    padding: 0 3rem 1.5rem 0;
+    color: var(--cafe);
+    max-width: 62ch;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      transition:
+        height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        content-visibility 0.35s allow-discrete;
+      height: 0;
+      overflow: clip;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+    :root {
+      interpolate-size: allow-keywords;
+    }
+  }
+</style>

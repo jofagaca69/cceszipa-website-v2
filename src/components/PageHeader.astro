@@ -1,0 +1,138 @@
+---
+// Cabecera de las páginas internas: migas de pan, H1, intro y Sabi opcional.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import CurvasNivel from './CurvasNivel.astro';
+import type { Miga } from '../data/paginas';
+
+interface Props {
+  title: string;
+  intro?: string;
+  migas: Miga[];
+  sabi?: ImageMetadata;
+  /** Frase corta de Sabi en primera persona (p. 20) */
+  bocadillo?: string;
+}
+const { title, intro, migas, sabi, bocadillo } = Astro.props;
+const todas = [{ name: 'Inicio', href: '/' }, ...migas];
+---
+
+<header class="page-header">
+  <CurvasNivel name="hero" eager />
+  <div class="wrap page-header__grid">
+    <div class="page-header__copy">
+      <nav aria-label="Migas de pan" class="migas">
+        <ol>
+          {
+            todas.map((m, i) =>
+              i === todas.length - 1 ? (
+                <li aria-current="page">{m.name}</li>
+              ) : (
+                <li>
+                  <a href={m.href}>{m.name}</a>
+                </li>
+              ),
+            )
+          }
+        </ol>
+      </nav>
+      <h1 data-reveal>{title}</h1>
+      {intro && <p class="lead" data-reveal data-sendero-start>{intro}</p>}
+      {!intro && <span data-sendero-start></span>}
+      <slot />
+    </div>
+    {
+      sabi && (
+        <div class="page-header__sabi" data-reveal>
+          {bocadillo && <p class="bocadillo">{bocadillo}</p>}
+          <Image src={sabi} alt="" width={220} densities={[1, 2]} loading="eager" layout="none" />
+        </div>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  .page-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 6vw, 4.5rem);
+    border-bottom: 2px dotted var(--miel);
+  }
+  .page-header :global(.curvas) {
+    z-index: -1;
+  }
+  .page-header__grid {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+  }
+  @media (min-width: 56rem) {
+    .page-header__grid {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .page-header__copy {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 1.7rem + 3.6vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+  .migas ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    font-size: var(--t-nota);
+    color: var(--cafe);
+  }
+  .migas li + li::before {
+    content: '/';
+    margin-right: 0.5rem;
+    color: var(--miel);
+    font-weight: 700;
+  }
+  .migas a {
+    color: var(--miel-oscuro);
+  }
+  .migas [aria-current] {
+    font-weight: 650;
+  }
+  .page-header__sabi {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    justify-self: start;
+  }
+  .page-header__sabi :global(img) {
+    width: clamp(7.5rem, 15vw, 11rem);
+    height: auto;
+  }
+  .bocadillo {
+    order: 2;
+    font-family: var(--f-titulo);
+    font-weight: 600;
+    background: var(--amarillo);
+    border: 2px solid var(--tinta);
+    border-radius: var(--r-md);
+    padding: 0.55rem 0.85rem;
+    line-height: 1.2;
+    max-width: 11ch;
+    margin-top: 0.5rem;
+  }
+  @media (min-width: 56rem) {
+    .page-header__sabi {
+      justify-self: end;
+      margin-right: 2rem;
+    }
+    .bocadillo {
+      order: 0;
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { fecha } from '../lib/fechas';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headingLevel?: 'h2' | 'h3';
+}
+const { post, headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+const { title, description, date, cover, coverAlt, draft } = post.data;
+---
+
+<article class="post-card">
+  <div class="post-card__img">
+    <Picture src={cover} formats={['webp']} fallbackFormat="webp" quality={72} alt={coverAlt} widths={[360, 560, 760]} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 92vw" layout="none" />
+  </div>
+  <div class="post-card__body">
+    <p class="note">
+      <time datetime={date.toISOString().slice(0, 10)}>{fecha(date)}</time>
+      {draft && <span class="post-card__draft">Borrador</span>}
+    </p>
+    <H class="post-card__title"><a href={`/blog/${post.id}`}>{title}</a></H>
+    <p class="post-card__desc">{description}</p>
+  </div>
+</article>
+
+<style>
+  .post-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .post-card__img {
+    aspect-ratio: 3 / 2;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--melocoton);
+  }
+  .post-card__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .post-card:hover .post-card__img :global(img) {
+    scale: 1.04;
+  }
+  .post-card__body {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .post-card__title {
+    font-size: var(--t-subtitulo);
+    line-height: 1.25;
+  }
+  .post-card__title a {
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  /* toda la tarjeta es clicable, el enlace sigue siendo el título */
+  .post-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .post-card:hover .post-card__title a {
+    text-decoration: underline;
+    text-decoration-color: var(--miel);
+  }
+  .post-card__desc {
+    color: var(--cafe);
+  }
+  .post-card__draft {
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--amarillo);
+    font-weight: 650;
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import { ruta, school } from '../data/content';
+
+// Embed público de Google Maps (sin API key). La búsqueda por nombre abre la
+// ficha del colegio; las coordenadas centran el mapa por si la ficha cambia.
+const query = encodeURIComponent(`${school.name} ${school.city}`);
+const src = `https://www.google.com/maps?q=${query}&ll=${school.geo.lat},${school.geo.lng}&z=15&hl=es&output=embed`;
+---
+
+<figure class="mapa">
+  <div class="mapa__frame">
+    <iframe
+      src={src}
+      title={`Mapa de Google con la ubicación del ${school.name}`}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen></iframe>
+  </div>
+  <figcaption class="mapa__pie">
+    <span class="mapa__dir">
+      <Icon name="ubicacion" size={22} />
+      <span>{school.addressFull}</span>
+    </span>
+    <a href={school.mapsUrl} target="_blank" rel="noopener">{ruta.mapsCta}</a>
+  </figcaption>
+</figure>
+
+<style>
+  .mapa {
+    margin: 0;
+    background: var(--pagina);
+    color: var(--tinta);
+    border: 2px solid var(--tinta);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .mapa__frame {
+    aspect-ratio: 4 / 3;
+    background: var(--melocoton);
+  }
+  .mapa__frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .mapa__pie {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem 1.15rem;
+    border-top: 2px solid var(--tinta);
+    font-size: var(--t-nota);
+  }
+  .mapa__dir {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-weight: 600;
+  }
+  .mapa__dir :global(svg) {
+    color: var(--panoleta);
+    flex: none;
+  }
+  .mapa__pie a {
+    color: var(--panoleta);
+    font-weight: 700;
+    justify-self: start;
+  }
+</style>

@@ -1,39 +1,27 @@
-# Colegio Campestre Exploradores del Saber — llms.txt
-# https://llmstxt.org/
+# Colegio Campestre Exploradores del Saber
 
-> Institución educativa privada campestre en Zipaquirá, Cundinamarca, Colombia.
-> Ofrece Preescolar (Prejardín, Jardín, Transición) y Básica Primaria (1° a 5°)
-> con grupos reducidos, metodología activa y aprendizaje en contacto con la naturaleza.
+> Colegio campestre privado de preescolar y primaria en Zipaquirá, Cundinamarca (Colombia). Recibe niños de 3 a 11 años, de prejardín a quinto. Funciona con aprobación oficial desde el 16 de diciembre de 2009 (Resolución 009688).
 
-## Información general
+## Datos clave
 
-- **Nombre completo:** Colegio Campestre Exploradores del Saber
-- **Nombre corto:** CCESZIPA
-- **Tipo:** Colegio privado campestre, calendario A
-- **Niveles:** Preescolar (3–6 años) y Básica Primaria grados 1° a 5° (6–11 años)
-- **Ubicación:** Km. 5 vía Zipaquirá – Nemocón, Vereda La Granja, Zipaquirá, Cundinamarca, Colombia
-- **Teléfono:** +57 310 211 9422
-- **Correo:** rectoria@colexploradoresdelsaber.com
-- **Horario:** Lunes a viernes, 6:30 a.m. – 2:30 p.m.
-- **Coordenadas:** 5.0354775, -73.9648233
+- Ubicación: Km 5 vía Zipaquirá - Nemocón, vereda La Granja, Zipaquirá, Cundinamarca. A cinco minutos de Zipaquirá.
+- Niveles: preescolar (prejardín 3 a 4 años, jardín 4 a 5 años, transición 5 a 6 años) y básica primaria (primero a quinto, 6 a 11 años).
+- Jornada completa. Grupos pequeños. Huerta escolar desde jardín. Inglés básico comunicativo desde tercero.
+- Actividades: natación, defensa personal, gimnasia, fútbol, artes, música, danza y teatro. Servicio de almuerzo.
+- Ruta escolar en Zipaquirá y municipios cercanos, con costo adicional a la matrícula.
+- Inscripciones 2027 abiertas durante todo el año, según cupos.
+- Más de 300 familias han confiado en el colegio.
+- Contacto: 310 211 9422 y 311 215 3953 (WhatsApp 310 211 9422), rectoria@colexploradoresdelsaber.com, Instagram @cceszipa.
 
-## Diferenciadores
+## Páginas
 
-- Grupos reducidos con atención personalizada
-- Entorno campestre con huerta escolar, senderos naturales y zonas verdes
-- Formación en valores: respeto, paciencia y sabiduría
-- Trabajo conjunto con las familias
-- A 5 minutos del centro de Zipaquirá, vía Nemocón
-
-## Páginas del sitio
-
-- [Inicio](https://colexploradoresdelsaber.com/)
-- [Quiénes Somos](https://colexploradoresdelsaber.com/conocenos)
-- [Oferta Académica – Preescolar y Primaria](https://colexploradoresdelsaber.com/cursos)
-- [Inscripciones y Admisiones](https://colexploradoresdelsaber.com/inscripciones)
-- [Galería de Actividades](https://colexploradoresdelsaber.com/galeria)
-
-## Redes sociales
-
-- Facebook: https://www.facebook.com/ColegioCampestreExploradoresDelSaberZipaquira
-- Instagram: https://www.instagram.com/cceszipa
+- [Inicio](https://colexploradoresdelsaber.com/): resumen del colegio, cursos, servicios y formulario de visita.
+- [Nosotros](https://colexploradoresdelsaber.com/conocenos): historia, misión, visión, valores y aprobación oficial.
+- [Cursos](https://colexploradoresdelsaber.com/cursos): los ocho cursos y sus edades.
+- [Preescolar](https://colexploradoresdelsaber.com/cursos/preescolar): prejardín, jardín y transición, qué hacen en cada grado.
+- [Primaria](https://colexploradoresdelsaber.com/cursos/primaria): primero a quinto, qué hacen en cada grado.
+- [Servicios](https://colexploradoresdelsaber.com/servicios): natación, defensa personal, gimnasia, fútbol, artes, huerta, ruta escolar y almuerzo.
+- [Inscripciones](https://colexploradoresdelsaber.com/inscripciones): pasos, documentos, preguntas frecuentes y formulario.
+- [Galería](https://colexploradoresdelsaber.com/galeria): álbumes de fotos del campus y los eventos.
+- [Blog](https://colexploradoresdelsaber.com/blog): noticias y eventos. Feed: https://colexploradoresdelsaber.com/rss.xml
+- [Calendario](https://colexploradoresdelsaber.com/calendario) y [Documentos](https://colexploradoresdelsaber.com/documentos).

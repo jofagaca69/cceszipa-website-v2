@@ -1,0 +1,187 @@
+---
+import '../styles/global.css';
+import shantell600 from '@fontsource/shantell-sans/files/shantell-sans-latin-600-normal.woff2?url';
+import atkinson from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { school, seo } from '../data/content';
+import type { Miga } from '../data/paginas';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Imagen para compartir (URL absoluta o ruta pública). Por defecto, /og-image.webp */
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  /** Migas de pan sin incluir Inicio; generan el BreadcrumbList */
+  breadcrumbs?: Miga[];
+  /** Nodos schema.org adicionales para esta página */
+  schema?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+  /** false para páginas sin cabecera ni pie (404) */
+  chrome?: boolean;
+}
+const {
+  title = seo.title,
+  description = seo.description,
+  image = '/og-image.webp',
+  imageAlt = 'Campus del Colegio Campestre Exploradores del Saber en Zipaquirá',
+  noindex = false,
+  breadcrumbs = [],
+  schema = [],
+  ogType = 'website',
+  chrome = true,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const sameAs = [school.instagram.url, school.facebook.url].filter(Boolean);
+const colegioId = `${school.url}/#colegio`;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['School', 'EducationalOrganization'],
+      '@id': colegioId,
+      name: school.name,
+      alternateName: ['Exploradores del Saber', 'CCES Zipaquirá', 'Colegio Exploradores del Saber Zipaquirá'],
+      description:
+        'Colegio campestre privado de preescolar (prejardín, jardín y transición) y primaria (primero a quinto) a cinco minutos de Zipaquirá, Cundinamarca. Grupos pequeños, huerta escolar, jornada completa y ruta escolar.',
+      url: school.url,
+      logo: `${school.url}/logo-sello.webp`,
+      image: [`${school.url}/og-image.webp`],
+      email: school.email,
+      telephone: school.phones[0].e164,
+      contactPoint: school.phones.map((p) => ({
+        '@type': 'ContactPoint',
+        telephone: p.e164,
+        contactType: 'admissions',
+        areaServed: 'CO',
+        availableLanguage: 'es',
+      })),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: school.address,
+        addressLocality: 'Zipaquirá',
+        addressRegion: 'Cundinamarca',
+        addressCountry: 'CO',
+      },
+      hasMap: school.mapsUrl,
+      geo: { '@type': 'GeoCoordinates', latitude: school.geo.lat, longitude: school.geo.lng },
+      areaServed: [
+        { '@type': 'City', name: 'Zipaquirá' },
+        { '@type': 'AdministrativeArea', name: 'Sabana Centro, Cundinamarca' },
+      ],
+      sameAs,
+      slogan: 'Vive la aventura de aprender',
+      knowsLanguage: 'es',
+      hasCredential: {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Aprobación oficial, Resolución 009688 del 16 de diciembre de 2009',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${school.url}/#web`,
+      url: school.url,
+      name: school.name,
+      inLanguage: 'es-CO',
+      publisher: { '@id': colegioId },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#pagina`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: 'es-CO',
+      isPartOf: { '@id': `${school.url}/#web` },
+      about: { '@id': colegioId },
+      primaryImageOfPage: ogImage,
+    },
+    ...(breadcrumbs.length
+      ? [
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonical}#migas`,
+            itemListElement: [{ name: 'Inicio', href: '/' }, ...breadcrumbs].map((m, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: m.name,
+              item: new URL(m.href, Astro.site).href,
+            })),
+          },
+        ]
+      : []),
+    ...schema,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+
+    <link rel="preload" href={shantell600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={atkinson} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Blog del Colegio Exploradores del Saber" href="/rss.xml" />
+    <meta name="theme-color" content="#FDF9D2" />
+
+    <meta name="geo.region" content="CO-CUN" />
+    <meta name="geo.placename" content="Zipaquirá" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={school.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
+
+    <script is:inline>
+      // Oculta los elementos animados solo si la animación va a correr.
+      // Si el JS tarda más de 2,5 s, el contenido aparece igual.
+      (function () {
+        var d = document.documentElement;
+        if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('js-anim');
+          setTimeout(function () { d.classList.add('anim-fallback'); }, 2500);
+        }
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    {chrome && <Header />}
+    <main id="contenido" data-sendero-host>
+      <slot />
+    </main>
+    {chrome && <Footer />}
+    {chrome && <WhatsAppFab />}
+    <script>
+      import '../scripts/animations';
+    </script>
+  </body>
+</html>

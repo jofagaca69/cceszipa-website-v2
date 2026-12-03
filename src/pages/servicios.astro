@@ -1,0 +1,194 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Ruta from '../components/Ruta.astro';
+import CtaVisita from '../components/CtaVisita.astro';
+import Icon from '../components/Icon.astro';
+import { servicios } from '../data/paginas';
+import { school } from '../data/content';
+import { sabiOpcional } from '../lib/contenido';
+import sabiCelebrando from '../assets/sabi/sabi-celebrando.webp';
+import fotoCancha from '../assets/fotos/cancha-de-futbol-campus.webp';
+
+// Sabi en la buseta aparece en la ruta cuando exista src/assets/sabi/sabi-buseta.webp.
+// Mientras tanto, Sabi celebrando acompaña la cabecera (uno por página).
+const sabiBuseta = sabiOpcional('sabi-buseta');
+const migas = [{ name: 'Servicios', href: '/servicios' }];
+
+const schema = [
+  ...servicios.actividades.map((a) => ({
+    '@type': 'Service',
+    name: a.name,
+    description: a.detail,
+    provider: { '@id': `${school.url}/#colegio` },
+    areaServed: 'Zipaquirá',
+  })),
+  {
+    '@type': 'Service',
+    name: 'Ruta escolar',
+    description: servicios.rutaText,
+    provider: { '@id': `${school.url}/#colegio` },
+    areaServed: ['Zipaquirá', 'Sabana Centro, Cundinamarca'],
+  },
+  {
+    '@type': 'Service',
+    name: 'Almuerzo escolar',
+    description: servicios.almuerzoText,
+    provider: { '@id': `${school.url}/#colegio` },
+  },
+];
+---
+
+<Base title={servicios.seo.title} description={servicios.seo.description} breadcrumbs={migas} schema={schema}>
+  <PageHeader
+    title={servicios.title}
+    intro={servicios.intro}
+    migas={migas}
+    sabi={sabiBuseta ? undefined : sabiCelebrando}
+    bocadillo={sabiBuseta ? undefined : 'Hay mucho por hacer'}
+  >
+    <nav class="saltos" aria-label="En esta página">
+      <a href="#actividades">Actividades</a>
+      <a href="#ruta-escolar">Ruta escolar</a>
+      <a href="#almuerzo">Almuerzo</a>
+    </nav>
+  </PageHeader>
+
+  <section class="section actividades-s" id="actividades" aria-labelledby="actividades-title">
+    <div class="wrap actividades-s__grid">
+      <div class="actividades-s__head">
+        <span class="parada" data-parada aria-hidden="true"></span>
+        <h2 id="actividades-title">{servicios.actividadesTitle}</h2>
+        <p class="prose">{servicios.actividadesIntro}</p>
+        <figure class="actividades-s__foto">
+          <Picture src={fotoCancha} formats={['webp']} fallbackFormat="webp" quality={72} alt="Cancha de fútbol en pasto del colegio con los cerros al fondo" widths={[400, 640, 900]} sizes="(min-width: 56rem) 40vw, 92vw" layout="none" />
+        </figure>
+      </div>
+      <ul class="actividades-s__lista">
+        {
+          servicios.actividades.map((a) => (
+            <li>
+              <span class="actividades-s__icon">
+                <Icon name={a.icon} size={30} />
+              </span>
+              <div>
+                <h3>{a.name}</h3>
+                <p>{a.detail}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Ruta title={servicios.rutaTitle} text={servicios.rutaText} sabi={sabiBuseta} bocadillo={servicios.rutaSabi} />
+
+  <section class="section almuerzo" id="almuerzo" aria-labelledby="almuerzo-title">
+    <div class="wrap">
+      <span class="parada" data-parada aria-hidden="true"></span>
+    </div>
+    <div class="wrap almuerzo__inner">
+      <span class="almuerzo__icon" aria-hidden="true"><Icon name="plato" size={44} /></span>
+      <div>
+        <h2 id="almuerzo-title">{servicios.almuerzoTitle}</h2>
+        <p class="prose">{servicios.almuerzoText}</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaVisita title="Pregúntanos por cada servicio" text="Durante la visita te contamos horarios, cursos y costos de las actividades, la ruta y el almuerzo." />
+</Base>
+
+<style>
+  .saltos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .saltos a {
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 2px solid var(--tinta);
+    color: var(--tinta);
+    text-decoration: none;
+    font-weight: 650;
+  }
+  .saltos a:hover {
+    background: var(--tinta);
+    color: var(--pagina);
+  }
+  .actividades-s__grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .actividades-s__grid {
+      grid-template-columns: 1fr 1.15fr;
+    }
+  }
+  .actividades-s__head {
+    display: grid;
+    gap: 1rem;
+  }
+  .actividades-s__foto {
+    margin: 1rem 0 0;
+  }
+  .actividades-s__foto :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-lg);
+  }
+  .actividades-s__lista {
+    list-style: none;
+    display: grid;
+    border-top: 2px dotted var(--miel);
+  }
+  .actividades-s__lista li {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.4rem 0;
+    border-bottom: 2px dotted var(--miel);
+  }
+  .actividades-s__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--panoleta);
+    color: var(--pagina);
+  }
+  .actividades-s__lista h3 {
+    margin-bottom: 0.25rem;
+  }
+  .actividades-s__lista p {
+    color: var(--cafe);
+  }
+  .almuerzo__inner {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 48rem) {
+    .almuerzo__inner {
+      grid-template-columns: auto 1fr;
+      gap: 2.5rem;
+    }
+  }
+  .almuerzo__icon {
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background: var(--melocoton);
+    color: var(--panoleta);
+  }
+  .almuerzo h2 {
+    margin-bottom: 1rem;
+  }
+</style>

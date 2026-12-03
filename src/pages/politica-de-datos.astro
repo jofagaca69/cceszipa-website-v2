@@ -1,0 +1,103 @@
+---
+// Texto base según la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).
+// TODO: que rectoría (y de preferencia un abogado) revise este texto antes de publicar el sitio.
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { politicaPagina } from '../data/paginas';
+import { school } from '../data/content';
+
+const migas = [{ name: 'Política de datos', href: '/politica-de-datos' }];
+---
+
+<Base title={politicaPagina.seo.title} description={politicaPagina.seo.description} breadcrumbs={migas}>
+  <PageHeader title={politicaPagina.title} migas={migas}>
+    <p class="note">Vigente desde el {politicaPagina.vigencia}.</p>
+  </PageHeader>
+
+  <section class="section legal">
+    <div class="wrap legal__body">
+      <span class="parada" data-parada aria-hidden="true"></span>
+
+      <h2>Responsable del tratamiento</h2>
+      <p>
+        {school.name}, ubicado en {school.addressFull}. Correo: <a href={`mailto:${school.email}`}>{school.email}</a>. Teléfonos:
+        {school.phones[0].display} y {school.phones[1].display}.
+      </p>
+
+      <h2>Qué datos recogemos en este sitio</h2>
+      <p>
+        En el formulario para agendar una visita pedimos tu nombre, tu número de celular o WhatsApp, el curso que te interesa y, si quieres, un
+        mensaje. No pedimos datos de los niños en el formulario.
+      </p>
+
+      <h2>Para qué los usamos</h2>
+      <ul>
+        <li>Responder tu solicitud de información y acordar la visita al colegio.</li>
+        <li>Acompañarte en el proceso de inscripción si decides continuar.</li>
+      </ul>
+      <p>No vendemos ni compartimos tus datos con terceros para fines comerciales.</p>
+
+      <h2>Quién más los procesa</h2>
+      <p>
+        Las solicitudes del formulario llegan al correo de rectoría a través de Web3Forms, un servicio de envío de formularios que puede guardar los
+        datos en servidores fuera de Colombia. Si eliges escribirnos por WhatsApp, el mensaje queda sujeto a las condiciones de esa aplicación.
+      </p>
+
+      <h2>Tus derechos</h2>
+      <p>Como titular de los datos puedes:</p>
+      <ul>
+        <li>Conocer, actualizar y rectificar tus datos.</li>
+        <li>Pedir prueba de la autorización que nos diste.</li>
+        <li>Saber qué uso les hemos dado.</li>
+        <li>Revocar la autorización o pedir que los eliminemos, cuando no exista un deber legal de conservarlos.</li>
+        <li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+      </ul>
+
+      <h2>Cómo ejercerlos</h2>
+      <p>
+        Escribe a <a href={`mailto:${school.email}`}>{school.email}</a> con tu nombre, tu número de contacto y lo que necesitas. Respondemos las
+        consultas en un máximo de 10 días hábiles y los reclamos en un máximo de 15 días hábiles, como indica la Ley 1581 de 2012.
+      </p>
+
+      <h2>Cuánto tiempo los guardamos</h2>
+      <p>
+        Mientras sea necesario para atender tu solicitud y el proceso de inscripción. Si no continúas con la inscripción, los eliminamos al terminar el
+        año escolar.
+      </p>
+
+      <h2>Fotografías de estudiantes</h2>
+      <p>
+        En este sitio solo publicamos fotos de estudiantes cuyas familias firmaron la autorización de uso de imagen. Si quieres que retiremos una
+        foto, escríbenos a rectoría y la quitamos.
+      </p>
+
+      <h2>Cambios a esta política</h2>
+      <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de vigencia.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal__body {
+    max-width: 68ch;
+    color: var(--cafe);
+  }
+  .legal__body h2 {
+    font-size: var(--t-subtitulo);
+    color: var(--tinta);
+    margin: 2.25rem 0 0.75rem;
+  }
+  .legal__body h2:first-of-type {
+    margin-top: 0;
+  }
+  .legal__body p + p,
+  .legal__body ul + p,
+  .legal__body p + ul {
+    margin-top: 0.75rem;
+  }
+  .legal__body ul {
+    padding-left: 1.3em;
+    display: grid;
+    gap: 0.4rem;
+  }
+</style>

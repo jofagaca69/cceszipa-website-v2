@@ -1,0 +1,131 @@
+---
+import CurvasNivel from './CurvasNivel.astro';
+import { valores } from '../data/content';
+---
+
+<section class="section valores on-dark" id="valores" aria-labelledby="valores-title">
+  <CurvasNivel name="valores" />
+  <div class="wrap valores__inner">
+    <span class="parada" data-parada aria-hidden="true"></span>
+    <div class="valores__head">
+      <img class="valores__sello" src="/sello.svg" alt="Sello del colegio con el lema Respeto, paciencia y sabiduría escrito en un libro abierto" width="200" height="200" loading="lazy" decoding="async" />
+      <div>
+        <h2 id="valores-title">{valores.title}</h2>
+        <p class="lead valores__intro">{valores.intro}</p>
+      </div>
+    </div>
+
+    <ul class="valores__lista" aria-label="Valores del colegio">
+      {
+        [...valores.sello, ...valores.otros].map((v, i) => (
+          <li class:list={{ 'is-sello': i < 3 }}>
+            <h3>{v.name}</h3>
+            <p>{v.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="valores__mv">
+      <div>
+        <h3>Misión</h3>
+        <p>{valores.mision}</p>
+      </div>
+      <div>
+        <h3>Visión</h3>
+        <p>{valores.vision}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .valores {
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .valores :global(.curvas) {
+    z-index: -1;
+  }
+  .valores__head {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 48rem) {
+    .valores__head {
+      grid-template-columns: auto 1fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+  }
+  /* Sello a color sobre tinta (p. 9). Mínimo 160 px en pantalla. */
+  .valores__sello {
+    width: clamp(10rem, 18vw, 14rem);
+    height: auto;
+  }
+  .valores__head h2 {
+    font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem);
+    line-height: 1.02;
+    color: var(--amarillo);
+    max-width: 14ch;
+  }
+  .valores__intro {
+    margin-top: 1.25rem;
+    max-width: 44ch;
+  }
+
+  .valores__lista {
+    list-style: none;
+    display: grid;
+    gap: 0;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    border-top: 2px dotted var(--miel);
+  }
+  @media (min-width: 40rem) {
+    .valores__lista {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .valores__lista {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .valores__lista li {
+    padding: 1.75rem 1.5rem 1.75rem 0;
+    border-bottom: 2px dotted color-mix(in srgb, var(--miel) 55%, transparent);
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  .valores__lista h3 {
+    color: var(--melocoton);
+  }
+  .valores__lista li.is-sello h3 {
+    color: var(--amarillo);
+  }
+  .valores__lista p {
+    color: #e9e2c4;
+    max-width: 36ch;
+  }
+
+  .valores__mv {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  @media (min-width: 56rem) {
+    .valores__mv {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+  .valores__mv h3 {
+    color: var(--melocoton);
+    margin-bottom: 0.5rem;
+  }
+  .valores__mv p {
+    color: #e9e2c4;
+    max-width: 56ch;
+  }
+</style>

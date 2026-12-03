@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Niveles from '../../components/Niveles.astro';
+import CtaVisita from '../../components/CtaVisita.astro';
+import { cursosPagina, preescolar, primaria } from '../../data/paginas';
+import { school } from '../../data/content';
+import sabi from '../../assets/sabi/sabi-leyendo.webp';
+
+const migas = [{ name: 'Cursos', href: '/cursos' }];
+const schema = [
+  {
+    '@type': 'ItemList',
+    name: 'Cursos del Colegio Campestre Exploradores del Saber',
+    itemListElement: [preescolar, primaria].map((n, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${school.url}/cursos/${n.slug}`,
+      name: n.title,
+    })),
+  },
+];
+---
+
+<Base title={cursosPagina.seo.title} description={cursosPagina.seo.description} breadcrumbs={migas} schema={schema}>
+  <PageHeader title={cursosPagina.title} intro={cursosPagina.intro} migas={migas} sabi={sabi} bocadillo="Te espero en clase" />
+  <Niveles conSabi={false} title="Dos niveles, ocho cursos" intro="Cada nivel tiene su página con lo que aprenden los niños en cada grado." />
+  <CtaVisita />
+</Base>

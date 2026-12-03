@@ -1,0 +1,56 @@
+---
+// Cierre de página: invita a agendar la visita.
+import Icon from './Icon.astro';
+import { whatsappUrl } from '../data/content';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Ven a conocer el campus',
+  text = 'Abrimos matrículas para 2027 en prejardín, jardín, transición y primaria. Agenda una visita y resolvemos tus preguntas en persona.',
+} = Astro.props;
+---
+
+<section class="section cta on-dark" aria-labelledby="cta-title">
+  <div class="wrap cta__inner">
+    <div>
+      <span class="parada" data-parada aria-hidden="true"></span>
+      <h2 id="cta-title">{title}</h2>
+      <p class="lead">{text}</p>
+    </div>
+    <div class="cta__btns">
+      <a class="btn" href="/inscripciones#visita">Agenda una visita</a>
+      <a class="btn btn--ghost" href={whatsappUrl} target="_blank" rel="noopener">
+        <Icon name="whatsapp" />
+        Escríbenos por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta__inner {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+  }
+  @media (min-width: 56rem) {
+    .cta__inner {
+      grid-template-columns: 1.4fr auto;
+    }
+  }
+  .cta h2 {
+    color: var(--amarillo);
+    font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.5rem);
+    line-height: 1.04;
+    margin-bottom: 1rem;
+    max-width: 16ch;
+  }
+  .cta__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

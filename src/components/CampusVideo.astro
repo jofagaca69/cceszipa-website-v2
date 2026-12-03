@@ -1,0 +1,254 @@
+---
+// Video aéreo del campus (Cloudinary). Se reproduce solo, en silencio y en bucle, sin controles.
+// Peso: el original pesa 36 MB; aquí se piden versiones transformadas por Cloudinary
+// (sin audio, calidad "eco"): ~2 MB en celular y ~4 MB en computador.
+// Solo se descarga cuando la sección se acerca a la pantalla.
+// El botón de pausa es obligatorio por accesibilidad (WCAG 2.2.2: todo movimiento
+// automático de más de 5 s debe poder detenerse); no es un control de reproducción.
+import Icon from './Icon.astro';
+import { campusVideo } from '../data/content';
+
+const BASE = 'https://res.cloudinary.com/usbbog-avila/video/upload';
+const ID = 'v1726529812/0906_fw7lb8';
+const src = (w: number, codec: 'vp9' | 'h264', ext: 'webm' | 'mp4') => `${BASE}/w_${w},q_auto:eco,ac_none,vc_${codec}/${ID}.${ext}`;
+const fuentes = {
+  movil: [
+    { src: src(720, 'vp9', 'webm'), type: 'video/webm' },
+    { src: src(720, 'h264', 'mp4'), type: 'video/mp4' },
+  ],
+  escritorio: [
+    { src: src(1280, 'vp9', 'webm'), type: 'video/webm' },
+    { src: src(1280, 'h264', 'mp4'), type: 'video/mp4' },
+  ],
+};
+// Fotograma del video en WebP (~85 KB): a 1024 px y q50 queda bajo los 100 KB.
+const poster = `${BASE}/so_4,w_1024,c_limit,q_50/${ID}.webp`;
+
+// Borde superior e inferior ondulado, como un recorte de mapa (coordenadas 0-100)
+const borde =
+  'M0 3C12 0 22 4 34 2.5S58 0 70 2.2 90 4.5 100 1.5V97C88 100 76 96 64 98S40 100.5 28 97.8 9 95.5 0 98.5Z';
+const mask = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='${borde}'/></svg>`,
+)}")`;
+---
+
+<section class="section campus-video" id="video-campus" aria-labelledby="video-title">
+  <div class="wrap campus-video__head">
+    <span class="parada" data-parada aria-hidden="true"></span>
+    <h2 id="video-title">{campusVideo.title}</h2>
+    <p class="prose" id="video-desc">{campusVideo.text}</p>
+  </div>
+
+  <figure class="campus-video__frame" style={`--borde:${mask}`} data-video-wrap>
+    <video
+      class="campus-video__video"
+      muted
+      loop
+      playsinline
+      disablepictureinpicture
+      disableremoteplayback
+      preload="none"
+      data-poster={poster}
+      aria-describedby="video-desc"
+      data-video
+      data-movil={JSON.stringify(fuentes.movil)}
+      data-escritorio={JSON.stringify(fuentes.escritorio)}
+    >
+    </video>
+    <button type="button" class="campus-video__toggle" data-video-toggle aria-label={campusVideo.pausar} data-pausar={campusVideo.pausar} data-reproducir={campusVideo.reproducir}>
+      <span class="campus-video__ico campus-video__ico--pausa" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"></rect><rect x="14" y="5" width="4" height="14" rx="1.2"></rect></svg>
+      </span>
+      <span class="campus-video__ico campus-video__ico--play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"></path></svg>
+      </span>
+    </button>
+  </figure>
+
+  <div class="wrap campus-video__pie">
+    <p class="note">
+      <Icon name="ubicacion" size={18} />
+      {campusVideo.pie}
+    </p>
+    <a href="#visita">{campusVideo.cta}</a>
+  </div>
+</section>
+
+<style>
+  .campus-video {
+    padding-bottom: calc(var(--section-y) * 0.8);
+  }
+  .campus-video__head {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .campus-video__head h2 {
+    max-width: 18ch;
+  }
+  .campus-video__frame {
+    position: relative;
+    margin: 0 auto;
+    width: min(100%, 100rem);
+    aspect-ratio: 4 / 3;
+    background: var(--melocoton) center / cover no-repeat;
+    -webkit-mask: var(--borde) center / 100% 100% no-repeat;
+    mask: var(--borde) center / 100% 100% no-repeat;
+  }
+  @media (min-width: 48rem) {
+    .campus-video__frame {
+      /* al ancho del contenido, para que el sendero siga por el margen */
+      width: min(100% - 2 * var(--gutter), var(--max));
+      aspect-ratio: 16 / 9;
+      max-height: 82vh;
+    }
+  }
+  .campus-video__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--melocoton);
+  }
+  .campus-video__toggle {
+    position: absolute;
+    left: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1.5rem, 4.5vw, 3rem);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 2px solid var(--pagina);
+    background: rgba(42, 33, 24, 0.55);
+    color: var(--pagina);
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition:
+      background-color 0.2s,
+      transform 0.2s;
+  }
+  .campus-video__toggle:hover {
+    background: var(--tinta);
+    transform: scale(1.06);
+  }
+  .campus-video__toggle:focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 3px;
+  }
+  .campus-video__ico {
+    grid-area: 1 / 1;
+    display: grid;
+  }
+  .campus-video__ico--play {
+    display: none;
+  }
+  .campus-video__toggle.is-paused .campus-video__ico--play {
+    display: grid;
+  }
+  .campus-video__toggle.is-paused .campus-video__ico--pausa {
+    display: none;
+  }
+  .campus-video__pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    margin-top: 1rem;
+  }
+  .campus-video__pie p {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .campus-video__pie :global(svg) {
+    color: var(--miel);
+  }
+  .campus-video__pie a {
+    font-weight: 650;
+  }
+</style>
+
+<script>
+  type Fuente = { src: string; type: string };
+  const video = document.querySelector<HTMLVideoElement>('[data-video]');
+  const wrap = document.querySelector<HTMLElement>('[data-video-wrap]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-video-toggle]');
+
+  if (video && wrap && btn) {
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // @ts-expect-error: Network Information API no está en todos los navegadores
+    const ahorro = navigator.connection?.saveData === true;
+    // Con movimiento reducido o ahorro de datos, el video espera a que la persona lo reproduzca.
+    let pausadoPorUsuario = reducido || ahorro;
+    let enPantalla = false;
+
+    const cargar = () => {
+      if (video.dataset.cargado) return;
+      const lista: Fuente[] = JSON.parse(
+        window.matchMedia('(min-width: 48rem)').matches ? video.dataset.escritorio! : video.dataset.movil!,
+      );
+      for (const f of lista) {
+        const s = document.createElement('source');
+        s.src = f.src;
+        s.type = f.type;
+        video.append(s);
+      }
+      video.dataset.cargado = '1';
+      video.load();
+    };
+
+    const sync = () => {
+      const pausado = video.paused;
+      btn.classList.toggle('is-paused', pausado);
+      btn.setAttribute('aria-label', pausado ? btn.dataset.reproducir! : btn.dataset.pausar!);
+    };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    sync();
+
+    const intentar = () => {
+      if (pausadoPorUsuario || !enPantalla) return;
+      cargar();
+      video.play().catch(() => sync()); // si el navegador bloquea el autoplay, queda el botón para reproducir
+    };
+
+    // La imagen de portada se pide cuando falta poco para llegar a la sección.
+    new IntersectionObserver(
+      ([e], obs) => {
+        if (e.isIntersecting) {
+          video.poster = video.dataset.poster!;
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '900px 0px' },
+    ).observe(wrap);
+
+    new IntersectionObserver(
+      ([e]) => {
+        enPantalla = e.isIntersecting;
+        if (enPantalla) intentar();
+        else if (!video.paused) video.pause();
+      },
+      { rootMargin: '250px 0px' },
+    ).observe(wrap);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) video.pause();
+      else intentar();
+    });
+
+    btn.addEventListener('click', () => {
+      if (video.paused) {
+        pausadoPorUsuario = false;
+        cargar();
+        video.play().catch(() => sync());
+      } else {
+        pausadoPorUsuario = true;
+        video.pause();
+      }
+    });
+  }
+</script>

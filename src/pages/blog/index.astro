@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PostCard from '../../components/PostCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { blogPagina } from '../../data/paginas';
+import { school } from '../../data/content';
+import { getPosts } from '../../lib/contenido';
+import sabi from '../../assets/sabi/sabi-tomando-nota.webp';
+
+const posts = await getPosts();
+const migas = [{ name: 'Blog', href: '/blog' }];
+const schema = [
+  {
+    '@type': 'Blog',
+    name: 'Blog del Colegio Campestre Exploradores del Saber',
+    url: `${school.url}/blog`,
+    publisher: { '@id': `${school.url}/#colegio` },
+    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${school.url}/blog/${p.id}` })),
+  },
+];
+---
+
+<Base title={blogPagina.seo.title} description={blogPagina.seo.description} breadcrumbs={migas} schema={schema}>
+  <PageHeader title={blogPagina.title} intro={blogPagina.intro} migas={migas} />
+  <section class="section" aria-labelledby="entradas-title">
+    <div class="wrap">
+      <span class="parada" data-parada aria-hidden="true"></span>
+      <h2 id="entradas-title" class="sr-only">Entradas</h2>
+      {
+        posts.length ? (
+          <div class="posts">
+            {posts.map((p) => (
+              <PostCard post={p} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState text={blogPagina.vacio} sabi={sabi} cta={{ href: school.instagram.url, label: `Síguenos en ${school.instagram.handle}`, external: true }} />
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .posts {
+    display: grid;
+    gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+  @media (min-width: 40rem) {
+    .posts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .posts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

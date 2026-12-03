@@ -1,0 +1,174 @@
+---
+import Icon from './Icon.astro';
+import CurvasNivel from './CurvasNivel.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { ruta, school } from '../data/content';
+
+interface Props {
+  title?: string;
+  text?: string;
+  /** Sabi manejando la buseta (si ya existe la imagen) */
+  sabi?: ImageMetadata;
+  bocadillo?: string;
+}
+const { title = ruta.title, text = ruta.text, sabi, bocadillo } = Astro.props;
+
+const waRuta = `https://wa.me/573102119422?text=${encodeURIComponent(
+  'Hola, quiero saber si la ruta escolar del Colegio Campestre Exploradores del Saber pasa por mi sector. Mi dirección es: ',
+)}`;
+---
+
+<section class="section ruta on-peach" id="ruta-escolar" aria-labelledby="ruta-title">
+  <CurvasNivel name="ruta" />
+  <div class="wrap ruta__head">
+    <span class="parada" data-parada aria-hidden="true"></span>
+    <h2 id="ruta-title">{title}</h2>
+    {
+      sabi && (
+        <div class="ruta__sabi">
+          <Image src={sabi} alt="Sabi Explorer manejando la buseta de la ruta escolar" width={420} densities={[1, 2]} layout="none" />
+          {bocadillo && <p class="ruta__bocadillo">{bocadillo}</p>}
+        </div>
+      )
+    }
+  </div>
+  <div class="wrap ruta__grid">
+    <!-- Brújula (p. 18): para todo lo que indica un camino -->
+    <figure class="ruta__brujula" aria-hidden="true">
+      <svg viewBox="0 0 200 220" data-brujula>
+        <text x="100" y="18" text-anchor="middle" font-family="Shantell Sans, sans-serif" font-weight="800" font-size="20" fill="#9B3D24">N</text>
+        <g transform="translate(100 120)">
+          <circle r="62" fill="none" stroke="#9B3D24" stroke-width="4" />
+          <circle r="50" fill="none" stroke="#9B3D24" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round" />
+          <g data-aguja>
+            <path d="M0-92 13-13 0 0Z" fill="#9B3D24" />
+            <path d="M0-92-13-13 0 0Z" fill="#7A2E1A" />
+            <path d="M0 92 13 13 0 0Z" fill="#7A2E1A" />
+            <path d="M0 92-13 13 0 0Z" fill="#9B3D24" />
+            <path d="M-92 0-13-13 0 0Z" fill="#9B3D24" />
+            <path d="M-92 0-13 13 0 0Z" fill="#7A2E1A" />
+            <path d="M92 0 13-13 0 0Z" fill="#7A2E1A" />
+            <path d="M92 0 13 13 0 0Z" fill="#9B3D24" />
+          </g>
+          <circle r="7" fill="#FCF89F" stroke="#9B3D24" stroke-width="3" />
+        </g>
+      </svg>
+    </figure>
+
+    <div class="ruta__copy">
+      <p class="ruta__text">{text}</p>
+      <a class="btn" href={waRuta} target="_blank" rel="noopener">
+        <Icon name="whatsapp" />
+        {ruta.routeCta}
+      </a>
+    </div>
+
+    <address class="ruta__card">
+      <h3>{ruta.addressTitle}</h3>
+      <p class="ruta__address">
+        <Icon name="ubicacion" size={26} />
+        <span>{school.addressFull}</span>
+      </p>
+      <p class="note">{ruta.addressNote}</p>
+      <a class="btn btn--dark" href={school.mapsUrl} target="_blank" rel="noopener">{ruta.mapsCta}</a>
+    </address>
+  </div>
+</section>
+
+<style>
+  .ruta {
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .ruta :global(.curvas) {
+    z-index: -1;
+  }
+  .ruta__head {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 56rem) {
+    .ruta__head {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    .ruta__head .parada,
+    .ruta__head h2 {
+      grid-column: 1;
+    }
+    .ruta__sabi {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+  .ruta__sabi {
+    position: relative;
+    width: clamp(14rem, 30vw, 22rem);
+  }
+  .ruta__sabi :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .ruta__bocadillo {
+    position: absolute;
+    top: 0;
+    left: -1rem;
+    font-family: var(--f-titulo);
+    font-weight: 600;
+    background: var(--amarillo);
+    border: 2px solid var(--tinta);
+    border-radius: var(--r-md);
+    padding: 0.5rem 0.8rem;
+    line-height: 1.2;
+  }
+  .ruta__head h2 {
+    max-width: 22ch;
+  }
+  .ruta__grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    align-items: center;
+  }
+  @media (min-width: 64rem) {
+    .ruta__grid {
+      grid-template-columns: auto 1.2fr 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+    }
+  }
+  .ruta__brujula {
+    margin: 0;
+    width: clamp(7rem, 14vw, 11rem);
+  }
+  .ruta__copy {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .ruta__text {
+    color: var(--cafe);
+    max-width: 48ch;
+  }
+  .ruta__card {
+    font-style: normal;
+    background: var(--pagina);
+    border-radius: var(--r-lg);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    border: 2px solid var(--tinta);
+    box-shadow: 0 8px 0 var(--tinta);
+  }
+  .ruta__address {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-weight: 600;
+  }
+  .ruta__address :global(svg) {
+    color: var(--miel);
+    flex: none;
+  }
+</style>

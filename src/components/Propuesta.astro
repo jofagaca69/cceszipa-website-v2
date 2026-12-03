@@ -1,0 +1,119 @@
+---
+import { propuesta } from '../data/content';
+---
+
+<section class="section propuesta" id="colegio" aria-labelledby="colegio-title">
+  <div class="wrap propuesta__grid">
+    <div class="propuesta__head">
+      <span class="parada" data-parada aria-hidden="true"></span>
+      <h2 id="colegio-title">{propuesta.title}</h2>
+      <p class="prose propuesta__intro">{propuesta.intro}</p>
+    </div>
+
+    <dl class="propuesta__points">
+      {
+        propuesta.points.map((p) => (
+          <div class="propuesta__point">
+            <dt>{p.title}</dt>
+            <dd class="prose">{p.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <div class="wrap">
+    <dl class="ficha on-peach">
+      {
+        propuesta.facts.map((f) => (
+          <div class="ficha__item">
+            <dt class="note">{f.label}</dt>
+            <dd>
+              <span class="ficha__value">{f.value}</span>
+              <span class="note">{f.note}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .propuesta__grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+  @media (min-width: 56rem) {
+    .propuesta__grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+  .propuesta__head h2 {
+    max-width: 16ch;
+  }
+  .propuesta__intro {
+    margin-top: 1.25rem;
+  }
+  .propuesta__points {
+    display: grid;
+    gap: 1.75rem;
+    margin: 0;
+    padding-top: 0.5rem;
+  }
+  .propuesta__point {
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--melocoton);
+  }
+  .propuesta__point dt {
+    font-family: var(--f-titulo);
+    font-weight: 600;
+    font-size: var(--t-subtitulo);
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+  }
+  .propuesta__point dd {
+    margin: 0;
+  }
+
+  .ficha {
+    display: grid;
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
+    border-radius: var(--r-lg);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    gap: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .ficha {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .ficha__item + .ficha__item {
+      border-left: 2px dotted var(--miel);
+    }
+  }
+  .ficha__item {
+    padding: 0.25rem clamp(0.5rem, 2.5vw, 2rem);
+  }
+  @media (max-width: 47.99rem) {
+    .ficha__item + .ficha__item {
+      border-top: 2px dotted var(--miel);
+      padding-top: 1.25rem;
+    }
+  }
+  .ficha dt {
+    color: var(--miel-oscuro);
+    font-weight: 600;
+  }
+  .ficha dd {
+    margin: 0.2rem 0 0;
+    display: grid;
+  }
+  .ficha__value {
+    font-family: var(--f-titulo);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
+    line-height: 1.1;
+  }
+</style>

@@ -1,0 +1,172 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaVisita from '../../components/CtaVisita.astro';
+import { school } from '../../data/content';
+import { getPosts } from '../../lib/contenido';
+import { fecha, iso } from '../../lib/fechas';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, otros: posts.filter((p) => p.id !== post.id).slice(0, 3) },
+  }));
+}
+
+const { post, otros } = Astro.props;
+const { title, description, date, cover, coverAlt, tags, draft } = post.data;
+const { Content } = await render(post);
+const og = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'webp', quality: 70 });
+
+const migas = [
+  { name: 'Blog', href: '/blog' },
+  { name: title, href: `/blog/${post.id}` },
+];
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    datePublished: iso(date),
+    dateModified: iso(date),
+    image: new URL(og.src, school.url).href,
+    inLanguage: 'es-CO',
+    keywords: tags.join(', ') || undefined,
+    author: { '@id': `${school.url}/#colegio` },
+    publisher: { '@id': `${school.url}/#colegio` },
+    mainEntityOfPage: `${school.url}/blog/${post.id}`,
+  },
+];
+---
+
+<Base title={`${title} | Exploradores del Saber`} description={description} breadcrumbs={migas} schema={schema} image={og.src} imageAlt={coverAlt} ogType="article" noindex={draft}>
+  <article class="post">
+    <header class="post__head wrap">
+      <nav aria-label="Migas de pan" class="post__migas note">
+        <a href="/">Inicio</a> / <a href="/blog">Blog</a>
+      </nav>
+      <p class="note post__fecha">
+        <time datetime={iso(date)} data-sendero-start>{fecha(date)}</time>
+        {draft && <strong class="post__draft">Borrador: no se publica hasta cambiar draft a false</strong>}
+      </p>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+    </header>
+    <figure class="post__cover wrap">
+      <Picture src={cover} formats={['webp']} fallbackFormat="webp" quality={72} alt={coverAlt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 76rem) 76rem, 92vw" loading="eager" fetchpriority="high" layout="none" />
+    </figure>
+    <div class="post__body wrap">
+      <span class="parada" data-parada aria-hidden="true"></span>
+      <div class="prose-post">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {
+    otros.length > 0 && (
+      <section class="section on-peach" aria-labelledby="mas-title">
+        <div class="wrap">
+          <span class="parada" data-parada aria-hidden="true" />
+          <h2 id="mas-title" class="mas-title">Más del blog</h2>
+          <div class="mas">
+            {otros.map((p) => (
+              <PostCard post={p} headingLevel="h3" />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+  <CtaVisita />
+</Base>
+
+<style>
+  .post__head {
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 52rem;
+    margin-left: max(var(--gutter), calc((100% - var(--max)) / 2));
+  }
+  .post__head h1 {
+    font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem);
+    line-height: 1.03;
+  }
+  .post__migas a {
+    color: var(--miel-oscuro);
+  }
+  .post__fecha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-weight: 650;
+  }
+  .post__draft {
+    background: var(--amarillo);
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+  }
+  .post__cover {
+    margin-block: 0 clamp(2.5rem, 5vw, 4rem);
+  }
+  .post__cover :global(img) {
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: cover;
+    border-radius: var(--r-lg);
+  }
+  .post__body {
+    padding-bottom: var(--section-y);
+  }
+  .prose-post {
+    max-width: 65ch;
+    color: var(--cafe);
+  }
+  .prose-post :global(> * + *) {
+    margin-top: 1.15em;
+  }
+  .prose-post :global(h2) {
+    color: var(--tinta);
+    margin-top: 2em;
+  }
+  .prose-post :global(h3) {
+    color: var(--tinta);
+    margin-top: 1.6em;
+  }
+  .prose-post :global(img) {
+    border-radius: var(--r-md);
+    margin-block: 1.5em;
+  }
+  .prose-post :global(ul),
+  .prose-post :global(ol) {
+    padding-left: 1.3em;
+  }
+  .prose-post :global(li + li) {
+    margin-top: 0.4em;
+  }
+  .prose-post :global(blockquote) {
+    margin-inline: 0;
+    padding-left: 1.25rem;
+    border-left: 4px solid var(--melocoton);
+    font-family: var(--f-titulo);
+    font-size: var(--t-subtitulo);
+    color: var(--tinta);
+  }
+  .mas-title {
+    margin-bottom: 2rem;
+  }
+  .mas {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .mas {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+// Curvas de nivel (manual p. 18) como imagen de fondo cacheable.
+interface Props {
+  name: 'hero' | 'valores' | 'ruta';
+  eager?: boolean;
+  class?: string;
+}
+const { name, eager = false, class: cls } = Astro.props;
+---
+
+<div class:list={['curvas', cls]} aria-hidden="true">
+  <img src={`/curvas/${name}.svg`} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width="1440" height="900" />
+</div>
+
+<style>
+  .curvas img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
