@@ -40,6 +40,14 @@ export const nosotros = {
   intro:
     'Somos un colegio campestre privado a cinco minutos de Zipaquirá, por la vía a Nemocón. Funcionamos con aprobación oficial desde el 16 de diciembre de 2009.',
   historiaTitle: 'Nuestra historia',
+  // Contenido tomado del índice del manual (edición 2020, Ley 1620 y Decreto 1965 de 2013).
+  manual: {
+    title: 'Manual de convivencia',
+    text: 'Aquí están los acuerdos que guían la vida en el colegio: la convivencia y la prevención de la violencia escolar (Ley 1620 de 2013), el sistema de evaluación y promoción, el proceso de admisión y matrícula, y la misión y la visión.',
+    nota: 'Edición 2020. Te recomendamos leerlo antes de la matrícula.',
+    cta: 'Descargar el manual',
+    otros: 'Ver todos los documentos',
+  },
   historia: [
     'El Colegio Campestre Exploradores del Saber nació en Zipaquirá para formar niños curiosos, autónomos y comprometidos con su entorno. Desde el comienzo creemos que la educación debe despertar la creatividad y dar a cada estudiante las herramientas para construir su propio camino.',
     'El campus es parte del proyecto. La huerta, los senderos y las zonas verdes acompañan las clases, y en ese ambiente los estudiantes aprenden también a respetar, a ser responsables y a trabajar en equipo.',
@@ -233,7 +241,7 @@ export const documentos = [
   {
     title: 'Manual de convivencia',
     description:
-      'Principios, derechos, deberes y acuerdos que guían la vida en comunidad del colegio.',
+      'Convivencia y prevención de la violencia escolar, evaluación y promoción, admisión y matrícula. Edición 2020.',
     file: '/Manual_de_convivencia_CCESZIPA.pdf',
   },
   { title: 'Proyecto Educativo Institucional (PEI)', description: 'El proyecto pedagógico del colegio.', file: '/documentos/pei.pdf' },
