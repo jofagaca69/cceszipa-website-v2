@@ -21,7 +21,7 @@ const { title, description, date, cover, coverAlt, draft } = post.data;
       <time datetime={date.toISOString().slice(0, 10)}>{fecha(date)}</time>
       {draft && <span class="post-card__draft">Borrador</span>}
     </p>
-    <H class="post-card__title"><a href={`/blog/${post.id}`}>{title}</a></H>
+    <H class="post-card__title"><a href={`/blog/${post.id}/`}>{title}</a></H>
     <p class="post-card__desc">{description}</p>
   </div>
 </article>

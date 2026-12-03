@@ -18,12 +18,15 @@ const VIDEO = 'https://res.cloudinary.com/usbbog-avila/video/upload';
 const schema = [
   {
     '@type': 'VideoObject',
+    '@id': `${school.url}/#video-aereo`,
+    // Enlaza el video con el WebPage del inicio (Base.astro usa `${canonical}#pagina`)
+    isPartOf: { '@id': `${school.url}/#pagina` },
     name: 'Vista aérea del Colegio Campestre Exploradores del Saber',
     description: campusVideo.text,
     thumbnailUrl: `${VIDEO}/so_4,w_1024,c_limit,q_50/v1726529812/0906_fw7lb8.webp`,
     contentUrl: `${VIDEO}/w_1280,q_auto:eco,ac_none,vc_h264/v1726529812/0906_fw7lb8.mp4`,
     // Fecha de carga del video en Cloudinary (versión v1726529812)
-    uploadDate: '2024-09-16',
+    uploadDate: '2024-09-16T00:00:00-05:00',
     duration: 'PT28S',
     publisher: { '@id': `${school.url}/#colegio` },
   },
@@ -55,7 +58,7 @@ const schema = [
         <li><Icon name="bus" size={28} />Ruta escolar</li>
         <li><Icon name="plato" size={28} />Almuerzo</li>
       </ul>
-      <a class="btn btn--dark" href="/servicios">Ver todos los servicios</a>
+      <a class="btn btn--dark" href="/servicios/">Ver todos los servicios</a>
     </div>
   </section>
 
@@ -68,7 +71,7 @@ const schema = [
           <span class="parada" data-parada aria-hidden="true" />
           <div class="blog-home__head">
             <h2 id="blog-home-title">Lo último en el blog</h2>
-            <a href="/blog">Ver todas las entradas</a>
+            <a href="/blog/">Ver todas las entradas</a>
           </div>
           <div class="blog-home__grid">
             {posts.map((p) => (

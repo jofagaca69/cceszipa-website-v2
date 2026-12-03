@@ -7,26 +7,26 @@ export type Miga = { name: string; href: string };
 
 /* ---------------- Navegación ---------------- */
 export const navPrincipal = [
-  { href: '/conocenos', label: 'Nosotros' },
+  { href: '/conocenos/', label: 'Nosotros' },
   {
-    href: '/cursos',
+    href: '/cursos/',
     label: 'Cursos',
     children: [
-      { href: '/cursos', label: 'Todos los cursos' },
-      { href: '/cursos/preescolar', label: 'Preescolar' },
-      { href: '/cursos/primaria', label: 'Primaria' },
+      { href: '/cursos/', label: 'Todos los cursos' },
+      { href: '/cursos/preescolar/', label: 'Preescolar' },
+      { href: '/cursos/primaria/', label: 'Primaria' },
     ],
   },
-  { href: '/servicios', label: 'Servicios' },
-  { href: '/galeria', label: 'Galería' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/inscripciones', label: 'Inscripciones' },
+  { href: '/servicios/', label: 'Servicios' },
+  { href: '/galeria/', label: 'Galería' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/inscripciones/', label: 'Inscripciones' },
 ];
 
 export const navFamilias = [
-  { href: '/calendario', label: 'Calendario' },
-  { href: '/documentos', label: 'Documentos' },
-  { href: '/politica-de-datos', label: 'Política de datos' },
+  { href: '/calendario/', label: 'Calendario' },
+  { href: '/documentos/', label: 'Documentos' },
+  { href: '/politica-de-datos/', label: 'Política de datos' },
 ];
 
 /* ---------------- Nosotros ---------------- */
@@ -75,15 +75,15 @@ export type Grado = { name: string; age: string; text: string; enfoque: string[]
 export const preescolar = {
   slug: 'preescolar',
   seo: {
-    title: 'Preescolar en Zipaquirá: prejardín, jardín y transición',
+    title: 'Preescolar y jardín infantil en Zipaquirá | Exploradores',
     description:
-      'Preescolar campestre en Zipaquirá para niños de 3 a 6 años: prejardín, jardín y transición, con juego, huerta y grupos pequeños.',
+      'Preescolar y jardín infantil campestre en Zipaquirá para niños de 3 a 6 años: prejardín, jardín y transición, con juego, huerta y grupos pequeños.',
   },
   name: 'Preescolar',
   title: 'Preescolar: prejardín, jardín y transición',
   ages: '3 a 6 años',
   intro:
-    'En los primeros años construimos las bases del aprendizaje. El juego, la exploración y el contacto con la naturaleza guían cada jornada en el campus.',
+    'Si buscas jardín infantil en Zipaquirá, nuestro preescolar recibe niños desde los 3 años. En los primeros años construimos las bases del aprendizaje: el juego, la exploración y el contacto con la naturaleza guían cada jornada en el campus.',
   grados: [
     {
       name: 'Prejardín',

@@ -18,12 +18,16 @@ export const school = {
   ],
   email: 'rectoria@colexploradoresdelsaber.com',
   instagram: { handle: '@cceszipa', url: 'https://www.instagram.com/cceszipa/' },
-  // TODO: pegar la URL exacta de la página de Facebook cuando la tengamos.
-  facebook: { name: 'Colegio Campestre Exploradores del Saber Zipaquirá', url: '' },
+  facebook: {
+    name: 'Colegio Campestre Exploradores del Saber Zipaquirá',
+    url: 'https://www.facebook.com/ColegioCampestreExploradoresDelSaberZipaquira/',
+  },
   mapsUrl: 'https://maps.app.goo.gl/3YkqKFrv2nAttDM67',
   // Coordenadas de la ficha de Google Maps del colegio.
   geo: { lat: 5.0354664, lng: -73.9648342 },
   resolution: 'Resolución 009688 del 16 de diciembre de 2009',
+  // Código del establecimiento en el directorio oficial del MEN (DUE/SIMAT).
+  dane: '425899090358',
 };
 
 const waText = encodeURIComponent(
@@ -226,6 +230,13 @@ export const contacto = {
     title: 'Solicitud recibida',
     text: 'Te escribimos al número que dejaste para acordar la visita.',
   },
+  // Sin clave de Web3Forms el formulario no llega a ningún servidor: la solicitud sale por WhatsApp
+  // y hay que pedirle a la familia que la envíe allá. No decir "recibida" hasta que la envíe.
+  successWhatsapp: {
+    title: 'Falta un paso',
+    text: 'Abrimos WhatsApp con tu solicitud escrita. Toca «Enviar» allá para que nos llegue.',
+    cta: 'Abrir WhatsApp',
+  },
   error:
     'No pudimos enviar el formulario. Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp al 310 211 9422.',
   whatsapp: 'Prefiero WhatsApp',
@@ -233,7 +244,7 @@ export const contacto = {
 
 export const footer = {
   tagline: 'Preescolar y primaria a cinco minutos de Zipaquirá.',
-  legal: 'Aprobación oficial: Resolución 009688 del 16 de diciembre de 2009.',
+  legal: 'Aprobación oficial: Resolución 009688 del 16 de diciembre de 2009. Código DANE 425899090358.',
   privacy:
     'Tratamos los datos que nos envías solo para responder tu solicitud, según la Ley 1581 de 2012. Para consultarlos o eliminarlos, escribe a rectoría.',
 };

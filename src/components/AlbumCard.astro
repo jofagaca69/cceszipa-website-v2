@@ -17,7 +17,7 @@ const { title, date, cover, coverAlt, fotos } = album.data;
     <Picture src={cover} formats={['webp']} fallbackFormat="webp" quality={72} alt={coverAlt} widths={[400, 640, 900]} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 92vw" layout="none" />
     <span class="album-card__count">{fotos.length} fotos</span>
   </div>
-  <H class="album-card__title"><a href={`/galeria/${album.id}`}>{title}</a></H>
+  <H class="album-card__title"><a href={`/galeria/${album.id}/`}>{title}</a></H>
   <p class="note">{mesAnio(date)}</p>
 </article>
 

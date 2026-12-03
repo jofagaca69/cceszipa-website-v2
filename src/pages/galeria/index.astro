@@ -9,12 +9,12 @@ import { getAlbums } from '../../lib/contenido';
 import sabi from '../../assets/sabi/sabi-celebrando.webp';
 
 const albums = await getAlbums();
-const migas = [{ name: 'Galería', href: '/galeria' }];
+const migas = [{ name: 'Galería', href: '/galeria/' }];
 const schema = [
   {
     '@type': 'CollectionPage',
     name: 'Galería del Colegio Campestre Exploradores del Saber',
-    hasPart: albums.map((a) => ({ '@type': 'ImageGallery', name: a.data.title, url: `${school.url}/galeria/${a.id}` })),
+    hasPart: albums.map((a) => ({ '@type': 'ImageGallery', name: a.data.title, url: `${school.url}/galeria/${a.id}/` })),
   },
 ];
 ---

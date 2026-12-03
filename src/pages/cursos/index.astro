@@ -7,7 +7,7 @@ import { cursosPagina, preescolar, primaria } from '../../data/paginas';
 import { school } from '../../data/content';
 import sabi from '../../assets/sabi/sabi-leyendo.webp';
 
-const migas = [{ name: 'Cursos', href: '/cursos' }];
+const migas = [{ name: 'Cursos', href: '/cursos/' }];
 const schema = [
   {
     '@type': 'ItemList',
@@ -15,7 +15,7 @@ const schema = [
     itemListElement: [preescolar, primaria].map((n, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: `${school.url}/cursos/${n.slug}`,
+      url: `${school.url}/cursos/${n.slug}/`,
       name: n.title,
     })),
   },

@@ -22,7 +22,7 @@ for (const e of proximos) {
   porMes.set(k, [...(porMes.get(k) ?? []), e]);
 }
 
-const migas = [{ name: 'Calendario', href: '/calendario' }];
+const migas = [{ name: 'Calendario', href: '/calendario/' }];
 const schema = proximos.map((e) => ({
   '@type': 'Event',
   name: e.data.title,
@@ -40,7 +40,7 @@ const schema = proximos.map((e) => ({
 }));
 ---
 
-<Base title={calendarioPagina.seo.title} description={calendarioPagina.seo.description} breadcrumbs={migas} schema={schema}>
+<Base title={calendarioPagina.seo.title} description={calendarioPagina.seo.description} breadcrumbs={migas} schema={schema} noindex={!eventos.length}>
   <PageHeader title={calendarioPagina.title} intro={calendarioPagina.intro} migas={migas} sabi={proximos.length ? sabi : undefined} />
 
   <section class="section" aria-labelledby="proximos-title">

@@ -27,8 +27,8 @@ const grandes = fotos.map((f) => ({ src: f.src.src }));
 const og = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'webp', quality: 70 });
 
 const migas = [
-  { name: 'Galería', href: '/galeria' },
-  { name: title, href: `/galeria/${album.id}` },
+  { name: 'Galería', href: '/galeria/' },
+  { name: title, href: `/galeria/${album.id}/` },
 ];
 const schema = [
   {

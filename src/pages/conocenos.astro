@@ -12,7 +12,7 @@ import { nosotros, documentos } from '../data/paginas';
 import sabi from '../assets/sabi/sabi-tomando-nota.webp';
 import fotoCurso from '../assets/fotos/curso-de-primaria-con-su-profesora.webp';
 
-const migas = [{ name: 'Nosotros', href: '/conocenos' }];
+const migas = [{ name: 'Nosotros', href: '/conocenos/' }];
 
 // El manual de convivencia está en public/; la sección solo aparece si el PDF existe.
 const manualFile = documentos[0].file;
@@ -68,7 +68,7 @@ const manualPeso = fs.existsSync(manualRuta)
                 {nosotros.manual.cta}
               </a>
               <p class="note manual__peso">PDF, {manualPeso}</p>
-              <a class="manual__otros" href="/documentos">{nosotros.manual.otros}</a>
+              <a class="manual__otros" href="/documentos/">{nosotros.manual.otros}</a>
             </div>
           </div>
         </div>

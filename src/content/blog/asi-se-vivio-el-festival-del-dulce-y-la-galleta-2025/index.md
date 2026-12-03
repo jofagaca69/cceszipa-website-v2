@@ -20,4 +20,4 @@ El [día y fecha] celebramos el Festival del dulce y la galleta en el campus. Lo
 
 [Agradecimiento corto a las familias que prepararon disfraces y dulces.]
 
-Todas las fotos están en el álbum [Festival del dulce y la galleta 2025](/galeria/festival-del-dulce-y-la-galleta-2025).
+Todas las fotos están en el álbum [Festival del dulce y la galleta 2025](/galeria/festival-del-dulce-y-la-galleta-2025/).
