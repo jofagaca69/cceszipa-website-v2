@@ -14,7 +14,7 @@ export const school = {
   addressFull: 'Km 5 vía Zipaquirá - Nemocón, vereda La Granja, Zipaquirá, Cundinamarca',
   phones: [
     { display: '310 211 9422', e164: '+573102119422' },
-    { display: '311 215 3953', e164: '+573112153953' },
+    { display: '320 904 7221', e164: '+573209047221' },
   ],
   email: 'rectoria@colexploradoresdelsaber.com',
   instagram: { handle: '@cceszipa', url: 'https://www.instagram.com/cceszipa/' },
